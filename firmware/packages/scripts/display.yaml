@@ -168,7 +168,7 @@ script:
           text: !lambda |-
             const float power = id(house_power_w);
             if (isnan(power)) return std::string("-- kW");
-            return str_sprintf("%.2f kW", power / 1000.0f);
+            return str_sprintf("%.0f W", power);
       - lvgl.label.update:
           id: lbl_power_gauge_status
           text: !lambda |-
@@ -283,6 +283,7 @@ script:
           needle_points[0].y = static_cast<lv_coord_t>(cy);
           needle_points[1].x = static_cast<lv_coord_t>(cx + cosf(angle) * radius);
           needle_points[1].y = static_cast<lv_coord_t>(cy + sinf(angle) * radius);
+          lv_line_set_points(id(power_needle_outline)->obj, needle_points, 2);
           lv_line_set_points(id(power_needle)->obj, needle_points, 2);
           const uint32_t needle_color = kw <= 3.0f ? 0x55B879 : (kw <= 4.0f ? 0xF2C14E : 0xE05252);
           lv_obj_set_style_line_color(id(power_needle)->obj, lv_color_hex(needle_color), LV_PART_MAIN);
