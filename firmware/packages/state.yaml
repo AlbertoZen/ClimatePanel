@@ -173,6 +173,14 @@ globals:
     type: float
     restore_value: no
     initial_value: 'NAN'
+  - id: energy_today_kwh
+    type: float
+    restore_value: no
+    initial_value: 'NAN'
+  - id: energy_yesterday_kwh
+    type: float
+    restore_value: no
+    initial_value: 'NAN'
   - id: master_sync_status
     type: std::string
     restore_value: no
