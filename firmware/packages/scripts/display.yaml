@@ -320,6 +320,9 @@ script:
           lv_obj_set_style_bg_color(id(btn_house_power_pill), lv_color_hex(pill_bg), LV_PART_MAIN);
           lv_obj_set_style_bg_opa(id(btn_house_power_pill), LV_OPA_COVER, LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lbl_house_power_pill), lv_color_hex(pill_fg), LV_PART_MAIN);
+          lv_obj_set_style_image_recolor(id(img_power_pill_bolt), lv_color_hex(pill_fg), LV_PART_MAIN);
+          lv_obj_set_style_image_recolor(id(img_power_pill_flash), lv_color_hex(pill_fg), LV_PART_MAIN);
+          lv_obj_set_style_image_recolor(id(img_power_pill_power), lv_color_hex(pill_fg), LV_PART_MAIN);
       - lvgl.label.update:
           id: lbl_power_gauge_value
           text: !lambda |-
