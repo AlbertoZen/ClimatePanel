@@ -7,7 +7,8 @@
         "data": {
           "room_count": "Number of rooms",
           "outside_temperature_entity": "Outdoor weather entity / legacy sensor",
-          "power_entity": "House power sensor (W or kW, optional)"
+          "power_entity": "House power sensor (W or kW, optional)",
+          "energy_entity": "House energy sensor (kWh, for today/yesterday totals)"
         }
       },
       "rooms": {
