@@ -188,14 +188,14 @@ script:
           const int value = (int) fmaxf(0.0f, fminf(5000.0f, power));
           lv_arc_set_value(id(power_gauge), value);
           const uint32_t color = power <= 3000.0f ? 0x66BB6A : (power <= 4000.0f ? 0xF2C14E : 0xE05252);
-          static lv_point_t needle_points[2];
+          static lv_point_precise_t needle_points[2];
           const float angle = (135.0f + (float)value / 5000.0f * 270.0f) * 0.01745329252f;
           needle_points[0].x = 236;
           needle_points[0].y = 254;
           needle_points[1].x = (lv_coord_t)(236.0f + 112.0f * cosf(angle));
           needle_points[1].y = (lv_coord_t)(254.0f + 112.0f * sinf(angle));
-          lv_line_set_points(id(power_needle), needle_points, 2);
-          lv_obj_set_style_line_color(id(power_needle), lv_color_hex(color), LV_PART_MAIN);
+          lv_line_set_points(id(power_needle)->obj, needle_points, 2);
+          lv_obj_set_style_line_color(id(power_needle)->obj, lv_color_hex(color), LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lbl_power_gauge_status), lv_color_hex(color), LV_PART_MAIN);
       - lvgl.label.update:
           id: lbl_power_gauge_value
