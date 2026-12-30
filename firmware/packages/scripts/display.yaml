@@ -289,6 +289,18 @@ script:
           lv_line_set_points(id(power_needle)->obj, needle_points, 2);
           const uint32_t needle_color = kw <= 3.0f ? 0x55B879 : (kw <= 4.0f ? 0xF2C14E : 0xE05252);
           lv_obj_set_style_line_color(id(power_needle)->obj, lv_color_hex(needle_color), LV_PART_MAIN);
+          const bool dark = id(display_dark_mode).state;
+          const uint32_t pill_bg = kw <= 3.0f
+              ? (dark ? 0x245B3A : 0xD5F2DF)
+              : (kw <= 4.0f ? (dark ? 0x6B551C : 0xFFF0C2)
+                            : (dark ? 0x702D32 : 0xFAD9D9));
+          const uint32_t pill_fg = kw <= 3.0f
+              ? (dark ? 0xB8F0C9 : 0x17613F)
+              : (kw <= 4.0f ? (dark ? 0xFFE29A : 0x72520A)
+                            : (dark ? 0xFFC1C1 : 0x8B252B));
+          lv_obj_set_style_bg_color(id(btn_house_power_pill), lv_color_hex(pill_bg), LV_PART_MAIN);
+          lv_obj_set_style_bg_opa(id(btn_house_power_pill), LV_OPA_COVER, LV_PART_MAIN);
+          lv_obj_set_style_text_color(id(lbl_house_power_pill), lv_color_hex(pill_fg), LV_PART_MAIN);
       - lvgl.label.update:
           id: lbl_power_gauge_value
           text: !lambda |-
