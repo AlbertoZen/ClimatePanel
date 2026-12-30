@@ -144,7 +144,8 @@ script:
           set_visible(id(img_room_icon_garage), id(active_room_icon) == "garage");
           set_visible(id(img_room_icon_air_conditioner), id(active_room_icon) == "air-conditioner");
           set_visible(id(lbl_master_sync), id(active_climate_index) == 0 && id(master_sync_status) != "in_sync");
-          set_visible(id(lbl_house_power), std::isfinite(id(house_power_w)));
+          set_visible(id(lbl_house_power), false);
+          set_visible(id(lbl_house_power_pill), std::isfinite(id(house_power_w)));
       - lvgl.label.update:
           id: lbl_room_title
           text: !lambda 'return id(active_climate_name);'
