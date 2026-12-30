@@ -18,6 +18,9 @@ api:
         condition:
           lambda: 'return id(ha_client_ip) != "Waiting for HA...";'
         then:
+          # ESPHome API connects before Home Assistant has subscribed to the
+          # registered actions. Give HA time to finish service registration.
+          - delay: 1500ms
           - script.execute: refresh_display_data
 
 ota:
