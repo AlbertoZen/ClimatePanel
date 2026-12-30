@@ -310,49 +310,80 @@ script:
                 condition:
                   lambda: 'return id(climate_snapshot_capture_ok);'
                 then:
-                  - lambda: 'id(active_climate_index) += direction;'
-                  - script.execute: refresh_display_data
-                  - script.wait: refresh_display_data
                   - lambda: |-
-                      // Temporarily reveal the newly-updated shared view for capture.
-                      lv_obj_clear_flag(id(thermostat_content), LV_OBJ_FLAG_HIDDEN);
-                      lv_obj_update_layout(id(thermostat_content));
-                      lv_draw_buf_t *incoming = lv_snapshot_take(
-                          id(thermostat_content), LV_COLOR_FORMAT_RGB565);
-                      if (incoming != nullptr) {
-                        lv_image_set_src(id(img_climate_snapshot_in), incoming);
-                        // Keep the image's base position at the screen origin.
-                        // The animation's translate_x provides the off-screen start offset.
-                        lv_obj_set_pos(id(img_climate_snapshot_in), 0, 0);
-                        lv_obj_set_style_translate_x(id(img_climate_snapshot_in), 0, LV_PART_MAIN);
-                        lv_obj_clear_flag(id(img_climate_snapshot_in), LV_OBJ_FLAG_HIDDEN);
-                        lv_obj_add_flag(id(thermostat_content), LV_OBJ_FLAG_HIDDEN);
-                        id(climate_snapshot_capture_ok) = true;
-                      } else {
-                        // Leave the live new climate visible; cleanup releases the outgoing image.
-                        id(climate_snapshot_capture_ok) = false;
-                        ESP_LOGW("climate_slide", "Incoming snapshot allocation failed; switching without animation");
-                      }
+                      id(active_climate_index) += direction;
+                      id(setpoint_adjusting) = false;
+                      id(setpoint_awaiting_confirm) = false;
+                      id(navigation_data_generation) = id(display_data_generation);
+                  - script.execute: refresh_display_data
+                  - wait_until:
+                      condition:
+                        lambda: 'return id(display_data_generation) != id(navigation_data_generation);'
+                      timeout: 5s
                   - if:
                       condition:
-                        lambda: 'return id(climate_snapshot_capture_ok);'
+                        lambda: 'return id(display_data_generation) != id(navigation_data_generation);'
                       then:
+                        - lambda: |-
+                            // New room data is ready; capture the incoming view.
+                            lv_obj_clear_flag(id(thermostat_content), LV_OBJ_FLAG_HIDDEN);
+                            lv_obj_update_layout(id(thermostat_content));
+                            lv_draw_buf_t *incoming = lv_snapshot_take(
+                                id(thermostat_content), LV_COLOR_FORMAT_RGB565);
+                            if (incoming != nullptr) {
+                              lv_image_set_src(id(img_climate_snapshot_in), incoming);
+                              lv_obj_set_pos(id(img_climate_snapshot_in), 0, 0);
+                              lv_obj_set_style_translate_x(id(img_climate_snapshot_in), 0, LV_PART_MAIN);
+                              lv_obj_clear_flag(id(img_climate_snapshot_in), LV_OBJ_FLAG_HIDDEN);
+                              lv_obj_add_flag(id(thermostat_content), LV_OBJ_FLAG_HIDDEN);
+                              id(climate_snapshot_capture_ok) = true;
+                            } else {
+                              id(climate_snapshot_capture_ok) = false;
+                              ESP_LOGW("climate_slide", "Incoming snapshot allocation failed; switching without animation");
+                            }
                         - if:
                             condition:
-                              lambda: 'return direction > 0;'
+                              lambda: 'return id(climate_snapshot_capture_ok);'
                             then:
-                              - lvgl.animation.start: climate_snapshot_out_left
-                              - lvgl.animation.start: climate_snapshot_in_from_right
+                              - if:
+                                  condition:
+                                    lambda: 'return direction > 0;'
+                                then:
+                                  - lvgl.animation.start: climate_snapshot_out_left
+                                  - lvgl.animation.start: climate_snapshot_in_from_right
+                                else:
+                                  - lvgl.animation.start: climate_snapshot_out_right
+                                  - lvgl.animation.start: climate_snapshot_in_from_left
                             else:
-                              - lvgl.animation.start: climate_snapshot_out_right
-                              - lvgl.animation.start: climate_snapshot_in_from_left
+                              - script.execute: cleanup_climate_snapshots
+                              - script.wait: cleanup_climate_snapshots
+                              - lambda: 'id(climate_navigation_busy) = false;'
                       else:
+                        - lambda: |-
+                            id(active_climate_index) -= direction;
+                            id(climate_snapshot_capture_ok) = false;
+                            lv_obj_clear_flag(id(thermostat_content), LV_OBJ_FLAG_HIDDEN);
+                            ESP_LOGW("climate_slide", "Timed out waiting for room data");
                         - script.execute: cleanup_climate_snapshots
                         - script.wait: cleanup_climate_snapshots
                         - lambda: 'id(climate_navigation_busy) = false;'
                 else:
                   # No outgoing snapshot available: retain a functional instant switch.
-                  - lambda: 'id(active_climate_index) += direction;'
+                  - lambda: |-
+                      id(active_climate_index) += direction;
+                      id(setpoint_adjusting) = false;
+                      id(setpoint_awaiting_confirm) = false;
+                      id(navigation_data_generation) = id(display_data_generation);
+                      lv_obj_add_flag(id(thermostat_content), LV_OBJ_FLAG_HIDDEN);
                   - script.execute: refresh_display_data
-                  - script.wait: refresh_display_data
-                  - lambda: 'id(climate_navigation_busy) = false;'
+                  - wait_until:
+                      condition:
+                        lambda: 'return id(display_data_generation) != id(navigation_data_generation);'
+                      timeout: 5s
+                  - lambda: |-
+                      if (id(display_data_generation) == id(navigation_data_generation)) {
+                        id(active_climate_index) -= direction;
+                        ESP_LOGW("climate_slide", "Timed out waiting for room data");
+                      }
+                      lv_obj_clear_flag(id(thermostat_content), LV_OBJ_FLAG_HIDDEN);
+                      id(climate_navigation_busy) = false;
