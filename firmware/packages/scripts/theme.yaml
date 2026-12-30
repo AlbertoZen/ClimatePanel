@@ -141,6 +141,8 @@ script:
           lv_obj_set_style_text_color(id(lbl_hvac_state), chip_text, LV_PART_MAIN);
 
           // Text palette.
+          lv_obj_set_style_text_color(id(lbl_master_sync), lv_color_hex(dark ? 0xFFB59A : 0x963C15), LV_PART_MAIN);
+          lv_obj_set_style_text_color(id(lbl_house_power), secondary, LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lbl_room_title), primary, LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lbl_climate_prev), primary, LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lbl_climate_next), primary, LV_PART_MAIN);
@@ -267,6 +269,10 @@ script:
           lv_obj_set_style_arc_color(id(climate_arc), indicator, LV_PART_INDICATOR);
           lv_obj_set_style_bg_color(id(climate_arc), lv_color_hex(0xFFFFFF), LV_PART_KNOB);
       - lvgl.widget.update:
+          id: img_mode_off_icon
+          image_recolor: !lambda 'return lv_color_hex(id(display_dark_mode).state ? 0xE2E2E9 : 0x1A1C20);'
+          image_recolor_opa: COVER
+      - lvgl.widget.update:
           id: img_room_icon_home
           image_recolor: !lambda 'return lv_color_hex(id(display_dark_mode).state ? 0xE2E2E9 : 0x1A1C20);'
           image_recolor_opa: COVER
@@ -362,6 +368,7 @@ script:
           lv_obj_set_style_text_color(id(lbl_clock_screen_date), clock_secondary, LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lbl_clock_screen_env), clock_primary, LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lbl_clock_screen_outside), clock_secondary, LV_PART_MAIN);
+          lv_obj_set_style_text_color(id(lbl_clock_screen_power), clock_secondary, LV_PART_MAIN);
       - script.execute: update_current_temp_dot
   - id: apply_sun_theme
     mode: restart
