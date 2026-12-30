@@ -246,6 +246,7 @@ script:
                                "Home Assistant rejected final dual setpoint: entity=%s",
                                climate_entity.c_str());
                       id(setpoint_action_done) = true;
+                      id(setpoint_action_failed) = true;
           else:
             - homeassistant.action:
                 action: climate.set_temperature
@@ -264,6 +265,7 @@ script:
                                "Home Assistant action failed: entity=%s target=%.1f",
                                climate_entity.c_str(), target_tenths / 10.0f);
                       id(setpoint_action_done) = true;
+                      id(setpoint_action_failed) = true;
       - wait_until:
           condition:
             lambda: 'return id(setpoint_action_done);'
