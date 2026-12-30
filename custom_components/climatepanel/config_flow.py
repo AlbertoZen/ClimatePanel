@@ -38,21 +38,25 @@ DEFAULT_SETTINGS: dict[str, Any] = {
             "climate_entity": "climate.nest_thermostat",
             "humidity_entity": "sensor.living_room_sensor_humidity",
             "icon": "home",
+            "page_title": "",
         },
         {
             "climate_entity": "climate.shed_fan_thermostat",
             "humidity_entity": None,
             "icon": "chef-hat",
+            "page_title": "Kitchen",
         },
         {
             "climate_entity": "climate.bedroom_heater",
             "humidity_entity": "sensor.bedroom_sensor_humidity",
             "icon": "bed",
+            "page_title": "Bedroom",
         },
         {
             "climate_entity": None,
             "humidity_entity": None,
             "icon": "thermostat",
+            "page_title": "",
         },
     ],
     "outside_temperature_entity": None,
@@ -94,6 +98,7 @@ def _build_room_schema(current: dict[str, Any], room_count: int) -> vol.Schema:
         room = current_rooms[index - 1] if len(current_rooms) >= index else {}
         climate_entity = room.get("climate_entity")
         humidity_entity = room.get("humidity_entity")
+        page_title = room.get("page_title", "")
         icon = room.get("icon") or DEFAULT_ICONS[index - 1]
 
         climate_key = (
@@ -108,6 +113,8 @@ def _build_room_schema(current: dict[str, Any], room_count: int) -> vol.Schema:
         )
         schema[climate_key] = selector.EntitySelector({"domain": "climate"})
         schema[humidity_key] = selector.EntitySelector({"domain": "sensor"})
+        title_key = vol.Optional(f"page_title_{index}", default=page_title) if page_title else vol.Optional(f"page_title_{index}")
+        schema[title_key] = selector.TextSelector({"type": "text"})
         schema[vol.Required(f"icon_{index}", default=icon)] = (
             selector.SelectSelector(
                 {"options": ICON_OPTIONS, "mode": "dropdown"}
@@ -143,6 +150,7 @@ def _normalise_room_input(
         climate_key = f"climate_{index}"
         humidity_key = f"humidity_{index}"
         icon_key = f"icon_{index}"
+        title_key = f"page_title_{index}"
 
         climate_entity = user_input.get(climate_key) or room.get("climate_entity")
         # An omitted optional humidity selector means the user left it empty.
@@ -166,6 +174,7 @@ def _normalise_room_input(
                 "climate_entity": climate_entity,
                 "humidity_entity": humidity_entity or None,
                 "icon": icon,
+                "page_title": str(user_input.get(title_key) or room.get("page_title") or "").strip(),
             }
         )
 
