@@ -282,6 +282,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             "power_w": power_w,
             "energy_today_kwh": energy_today_kwh,
             "energy_yesterday_kwh": energy_yesterday_kwh,
+            "power_page_title": str(settings.get("power_page_title") or "House power").strip(),
+            "power_pill_icon": str(settings.get("power_pill_icon") or "bolt"),
             "master_sync_status": sync_status,
         }
 
