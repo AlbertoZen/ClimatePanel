@@ -94,7 +94,6 @@ script:
                   if (!id(active_supported_modes).empty()) id(active_supported_modes) += ",";
                   id(active_supported_modes) += std::string("\"") + mode_name + "\"";
                 }
-                id(display_data_generation)++;
             - script.execute: sync_active_climate
             - script.wait: sync_active_climate
           on_error:
@@ -238,6 +237,8 @@ script:
             if (id(climate_loading_label) != nullptr)
               lv_obj_clear_flag(id(climate_loading_label), LV_OBJ_FLAG_HIDDEN);
           }
+          // Signal navigation only after all room widgets have been synchronised.
+          id(display_data_generation)++;
   - id: select_previous_climate
     mode: single
     then:
