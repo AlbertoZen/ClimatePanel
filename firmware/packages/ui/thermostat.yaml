@@ -24,6 +24,30 @@ lvgl:
                   text_font: font_medium
                   text_color: 0xE2E2E9
 
+              - label:
+                  id: lbl_master_sync
+                  align: TOP_RIGHT
+                  x: -18
+                  y: 18
+                  width: 170
+                  text_align: RIGHT
+                  text: "Climate out of sync"
+                  text_font: font_small
+                  text_color: 0xD85B32
+                  hidden: true
+
+              - label:
+                  id: lbl_house_power
+                  align: TOP_RIGHT
+                  x: -18
+                  y: 43
+                  width: 170
+                  text_align: RIGHT
+                  text: ""
+                  text_font: font_small
+                  text_color: 0x1A1C20
+                  hidden: true
+
               - image:
                   id: img_room_icon_home
                   src: room_icon_home
@@ -505,6 +529,7 @@ lvgl:
                               hvac_mode: "off"
                         widgets:
                           - image:
+                              id: img_mode_off_icon
                               src: hvac_icon_off
                               align: CENTER
                               image_recolor: 0xE2E2E9
