@@ -201,6 +201,14 @@ globals:
     type: float
     restore_value: no
     initial_value: 'NAN'
+  - id: power_page_title
+    type: std::string
+    restore_value: no
+    initial_value: '"House power"'
+  - id: power_pill_icon
+    type: std::string
+    restore_value: no
+    initial_value: '"bolt"'
   - id: energy_today_kwh
     type: float
     restore_value: no
