@@ -1263,7 +1263,7 @@ lvgl:
                         max_value: 5000
                         value: 0
                         start_angle: 135
-                        end_angle: 405
+                        end_angle: 45
                         rotation: 0
                         mode: NORMAL
                         adjustable: false
