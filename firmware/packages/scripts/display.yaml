@@ -275,9 +275,9 @@ script:
           if (isnan(power)) return;
           const float kw = std::clamp(power / 1000.0f, 0.0f, 5.0f);
           const float angle = (150.0f + (kw / 5.0f) * 240.0f) * 0.01745329252f;
-          const float cx = 236.0f;
-          const float cy = 192.0f;
-          const float radius = 120.0f;
+          const float cx = 224.0f;
+          const float cy = 172.0f;
+          const float radius = 108.0f;
           static lv_point_precise_t needle_points[2];
           needle_points[0].x = static_cast<lv_coord_t>(cx);
           needle_points[0].y = static_cast<lv_coord_t>(cy);
