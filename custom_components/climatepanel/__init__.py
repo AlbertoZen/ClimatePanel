@@ -97,6 +97,7 @@ def _climate_payload(hass: HomeAssistant, room: dict[str, Any]) -> dict[str, Any
         "entity_id": entity_id,
         "entity_available": climate_state is not None and climate_state.state not in {"unknown", "unavailable"},
         "name": attributes.get("friendly_name") or entity_id.split(".", 1)[-1],
+        "page_title": str(room.get("page_title") or "").strip(),
         "icon": str(room.get("icon") or "home"),
         "current_temperature": _number(attributes.get("current_temperature")),
         "target_temperature": _number(attributes.get("temperature")),
