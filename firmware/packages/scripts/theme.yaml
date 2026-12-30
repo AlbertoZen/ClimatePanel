@@ -151,7 +151,6 @@ script:
           lv_obj_set_style_text_color(id(lbl_house_power_pill), secondary, LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lbl_power_gauge_value), primary, LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lbl_power_title), primary, LV_PART_MAIN);
-          lv_obj_set_style_text_color(id(lbl_power_gauge_scale), muted, LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lbl_room_title), primary, LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lbl_climate_prev), primary, LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lbl_climate_next), primary, LV_PART_MAIN);
