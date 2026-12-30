@@ -1341,23 +1341,23 @@ lvgl:
                     - line:
                         id: power_needle_outline
                         points:
-                          - {x: 224, y: 172}
-                          - {x: 104, y: 172}
+                          - {x: 224, y: 188}
+                          - {x: 135, y: 240}
                         line_width: 16
                         line_color: 0x263344
                         line_rounded: true
                     - line:
                         id: power_needle
                         points:
-                          - {x: 236, y: 192}
-                          - {x: 116, y: 192}
+                          - {x: 224, y: 188}
+                          - {x: 135, y: 240}
                         line_width: 8
                         line_color: 0xF4F6FA
                         line_rounded: true
                     - obj:
                         id: power_needle_hub
                         align: CENTER
-                        y: -24
+                        y: -18
                         width: 30
                         height: 30
                         radius: 15
@@ -1369,24 +1369,24 @@ lvgl:
                     - label:
                         id: lbl_power_threshold_0
                         align: CENTER
-                        x: -132
-                        y: 48
+                        x: -126
+                        y: 55
                         text: "0"
                         text_font: font_small
                         text_color: 0xA8ABB6
                     - label:
                         id: lbl_power_threshold_1
                         align: CENTER
-                        x: -139
-                        y: -36
+                        x: -136
+                        y: -63
                         text: "1"
                         text_font: font_small
                         text_color: 0xA8ABB6
                     - label:
                         id: lbl_power_threshold_2
                         align: CENTER
-                        x: -66
-                        y: -126
+                        x: -58
+                        y: -130
                         text: "2"
                         text_font: font_small
                         text_color: 0xA8ABB6
@@ -1394,31 +1394,31 @@ lvgl:
                         id: lbl_power_threshold_4_5
                         align: CENTER
                         x: 145
-                        y: 24
+                        y: -3
                         text: "4.5"
                         text_font: font_small
                         text_color: 0xE05252
                     - label:
                         id: lbl_power_threshold_3
                         align: CENTER
-                        x: 60
-                        y: -148
+                        x: 59
+                        y: -151
                         text: "3"
                         text_font: font_small
                         text_color: 0x55B879
                     - label:
                         id: lbl_power_threshold_4
                         align: CENTER
-                        x: 136
-                        y: -66
+                        x: 139
+                        y: -63
                         text: "4"
                         text_font: font_small
                         text_color: 0xF2C14E
                     - label:
                         id: lbl_power_threshold_5
                         align: CENTER
-                        x: 132
-                        y: 48
+                        x: 126
+                        y: 55
                         text: "5"
                         text_font: font_small
                         text_color: 0xE05252
