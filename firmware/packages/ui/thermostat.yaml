@@ -868,9 +868,33 @@ lvgl:
                   lv_obj_invalidate(id(popup_overlay));
               - script.execute: update_house_power_labels
             widgets:
+              - image:
+                  id: img_power_pill_bolt
+                  src: power_icon_bolt
+                  align: CENTER
+                  x: -31
+                  image_recolor: 0xC4C6D0
+                  image_recolor_opa: COVER
+              - image:
+                  id: img_power_pill_flash
+                  src: power_icon_flash
+                  align: CENTER
+                  x: -31
+                  hidden: true
+                  image_recolor: 0xC4C6D0
+                  image_recolor_opa: COVER
+              - image:
+                  id: img_power_pill_power
+                  src: power_icon_power
+                  align: CENTER
+                  x: -31
+                  hidden: true
+                  image_recolor: 0xC4C6D0
+                  image_recolor_opa: COVER
               - label:
                   id: lbl_house_power_pill
                   align: CENTER
+                  x: 10
                   text: "-- kW"
                   text_font: font_small
                   text_color: 0xC4C6D0
@@ -1247,7 +1271,7 @@ lvgl:
                     - arc:
                         id: power_band_green
                         align: CENTER
-                        y: -24
+                        y: -18
                         width: 260
                         height: 260
                         min_value: 0
@@ -1270,7 +1294,7 @@ lvgl:
                     - arc:
                         id: power_band_yellow
                         align: CENTER
-                        y: -24
+                        y: -18
                         width: 260
                         height: 260
                         min_value: 0
@@ -1293,7 +1317,7 @@ lvgl:
                     - arc:
                         id: power_band_red
                         align: CENTER
-                        y: -24
+                        y: -18
                         width: 260
                         height: 260
                         min_value: 0
@@ -1350,6 +1374,30 @@ lvgl:
                         text: "0"
                         text_font: font_small
                         text_color: 0xA8ABB6
+                    - label:
+                        id: lbl_power_threshold_1
+                        align: CENTER
+                        x: -139
+                        y: -42
+                        text: "1"
+                        text_font: font_small
+                        text_color: 0xA8ABB6
+                    - label:
+                        id: lbl_power_threshold_2
+                        align: CENTER
+                        x: -66
+                        y: -132
+                        text: "2"
+                        text_font: font_small
+                        text_color: 0xA8ABB6
+                    - label:
+                        id: lbl_power_threshold_4_5
+                        align: CENTER
+                        x: 145
+                        y: 18
+                        text: "4.5"
+                        text_font: font_small
+                        text_color: 0xE05252
                     - label:
                         id: lbl_power_threshold_3
                         align: CENTER
