@@ -12,6 +12,9 @@ esp32:
   framework:
     type: esp-idf
     advanced:
+      # Explicitly identify the detected BOYA flash chip to enable ESP-IDF
+      # flash optimisations and avoid the runtime IRAM warning.
+      flash_chip: boya
       # Use ESPHome's native ESP-IDF performance optimisation setting.
       compiler_optimization: PERF
       # Equivalent to disabling ESP-IDF compiler optimisation assertions.
