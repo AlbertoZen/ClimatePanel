@@ -61,6 +61,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     ],
     "outside_temperature_entity": None,
     "power_entity": None,
+    "energy_entity": None,
 }
 
 
@@ -76,6 +77,7 @@ def _build_count_schema(current: dict[str, Any]) -> vol.Schema:
 
     outside_entity = current.get("outside_temperature_entity")
     power_entity = current.get("power_entity")
+    energy_entity = current.get("energy_entity")
     outside_key = (
         vol.Optional("outside_temperature_entity", default=outside_entity)
         if outside_entity
@@ -86,6 +88,8 @@ def _build_count_schema(current: dict[str, Any]) -> vol.Schema:
     schema[outside_key] = selector.EntitySelector({"domain": ["weather", "sensor"]})
     power_key = (vol.Optional("power_entity", default=power_entity) if power_entity else vol.Optional("power_entity"))
     schema[power_key] = selector.EntitySelector({"domain": "sensor"})
+    energy_key = (vol.Optional("energy_entity", default=energy_entity) if energy_entity else vol.Optional("energy_entity"))
+    schema[energy_key] = selector.EntitySelector({"domain": "sensor"})
     return vol.Schema(schema)
 
 
@@ -208,12 +212,14 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     else DEFAULT_SETTINGS.get("outside_temperature_entity")
                 )
                 power_entity = user_input.get("power_entity") or None
+                energy_entity = user_input.get("energy_entity") or None
                 self._pending_settings = {
                     **DEFAULT_SETTINGS,
                     "room_count": room_count,
                     "rooms": [dict(room) for room in DEFAULT_SETTINGS["rooms"]],
                     "outside_temperature_entity": outside_entity or None,
                     "power_entity": power_entity,
+                    "energy_entity": energy_entity,
                 }
                 return await self.async_step_rooms()
 
@@ -282,6 +288,7 @@ class ClimatePanelOptionsFlow(config_entries.OptionsFlow):
                     else current.get("outside_temperature_entity")
                 )
                 power_entity = user_input.get("power_entity") or None
+                energy_entity = user_input.get("energy_entity") or None
                 self._pending_settings = {
                     **current,
                     "room_count": room_count,
@@ -293,6 +300,7 @@ class ClimatePanelOptionsFlow(config_entries.OptionsFlow):
                     ],
                     "outside_temperature_entity": outside_entity or None,
                     "power_entity": power_entity,
+                    "energy_entity": energy_entity,
                 }
                 return await self.async_step_rooms()
 
