@@ -55,6 +55,25 @@ font:
 # -------------------------------------------------------------------------
 
 image:
+  # Configurable house-power pill icons.
+  - platform: file
+    file: mdi:lightning-bolt
+    id: power_icon_bolt
+    type: RGB565
+    transparency: alpha_channel
+    resize: 20x20
+  - platform: file
+    file: mdi:flash
+    id: power_icon_flash
+    type: RGB565
+    transparency: alpha_channel
+    resize: 20x20
+  - platform: file
+    file: mdi:power
+    id: power_icon_power
+    type: RGB565
+    transparency: alpha_channel
+    resize: 20x20
   # HVAC mode icons (Material Design Icons, rasterised for the TFT).
   - platform: file
     file: mdi:power
