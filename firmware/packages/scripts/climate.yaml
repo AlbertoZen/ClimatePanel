@@ -349,10 +349,10 @@ script:
                               - if:
                                   condition:
                                     lambda: 'return direction > 0;'
-                                then:
+                                  then:
                                   - lvgl.animation.start: climate_snapshot_out_left
                                   - lvgl.animation.start: climate_snapshot_in_from_right
-                                else:
+                                  else:
                                   - lvgl.animation.start: climate_snapshot_out_right
                                   - lvgl.animation.start: climate_snapshot_in_from_left
                             else:
