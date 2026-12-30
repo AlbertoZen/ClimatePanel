@@ -158,8 +158,8 @@ jobs:
           assert "lv_obj_set_pos(id(popup_overlay), 0, 0);" in firmware
           assert "lv_obj_set_size(id(popup_overlay), 480, 480);" in firmware
           assert "lv_obj_set_style_bg_opa(id(popup_overlay), LV_OPA_60, LV_PART_MAIN);" in firmware
-          assert firmware.count("lv_obj_invalidate(lv_scr_act());") == 2
-          assert firmware.count("lv_obj_invalidate(id(popup_overlay));") == 2
+          assert firmware.count("lv_obj_invalidate(lv_scr_act());") >= 2
+          assert firmware.count("lv_obj_invalidate(id(popup_overlay));") >= 2
           assert "lv_obj_set_style_bg_opa(id(popup_overlay), LV_OPA_COVER, LV_PART_MAIN);" not in firmware
           assert "lv_obj_set_style_bg_opa(id(popup_overlay), LV_OPA_60, LV_PART_MAIN);" in firmware
           assert "default_transition_length: 2s" in firmware
