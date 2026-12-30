@@ -74,6 +74,25 @@ script:
           lv_obj_set_style_bg_color(id(btn_climate_next), surface, LV_PART_MAIN);
           lv_obj_set_style_bg_color(id(btn_climate_history), surface, LV_PART_MAIN);
           lv_obj_set_style_bg_color(id(btn_house_power_pill), surface, LV_PART_MAIN);
+          // Power bands retain traffic-light meaning in both themes, with
+          // theme-specific contrast for their labels and the main-page pill.
+          const lv_color_t power_green = lv_color_hex(dark ? 0x55B879 : 0x27834B);
+          const lv_color_t power_yellow = lv_color_hex(dark ? 0xF2C14E : 0x9A6B00);
+          const lv_color_t power_red = lv_color_hex(dark ? 0xE05252 : 0xB3261E);
+          lv_obj_set_style_arc_color(id(power_band_green), power_green, LV_PART_MAIN);
+          lv_obj_set_style_arc_color(id(power_band_green), power_green, LV_PART_INDICATOR);
+          lv_obj_set_style_arc_color(id(power_band_yellow), power_yellow, LV_PART_MAIN);
+          lv_obj_set_style_arc_color(id(power_band_yellow), power_yellow, LV_PART_INDICATOR);
+          lv_obj_set_style_arc_color(id(power_band_red), power_red, LV_PART_MAIN);
+          lv_obj_set_style_arc_color(id(power_band_red), power_red, LV_PART_INDICATOR);
+          lv_obj_set_style_text_color(id(lbl_power_threshold_0), secondary, LV_PART_MAIN);
+          lv_obj_set_style_text_color(id(lbl_power_threshold_3), power_green, LV_PART_MAIN);
+          lv_obj_set_style_text_color(id(lbl_power_threshold_4), power_yellow, LV_PART_MAIN);
+          lv_obj_set_style_text_color(id(lbl_power_threshold_5), power_red, LV_PART_MAIN);
+          lv_obj_set_style_text_color(id(lbl_power_yesterday_caption), muted, LV_PART_MAIN);
+          lv_obj_set_style_text_color(id(lbl_power_today_caption), muted, LV_PART_MAIN);
+          lv_obj_set_style_text_color(id(lbl_power_yesterday), primary, LV_PART_MAIN);
+          lv_obj_set_style_text_color(id(lbl_power_today), primary, LV_PART_MAIN);
           lv_obj_set_style_bg_color(id(btn_power_close), surface, LV_PART_MAIN);
           lv_obj_set_style_bg_color(id(power_popup), bg, LV_PART_MAIN);
           lv_obj_set_style_bg_color(id(mode_bar_container), surface, LV_PART_MAIN);
@@ -241,6 +260,8 @@ script:
           };
           style_history_scale(id(history_scale_temperature));
           style_history_scale(id(history_scale_time));
+          // Reapply the live load colour after the neutral theme surfaces above.
+          id(update_house_power_labels).execute();
 
           // Subtle inner-dial tint follows actual action, or selected mode when
           // the integration does not expose hvac_action.
