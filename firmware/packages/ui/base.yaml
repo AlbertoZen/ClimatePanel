@@ -36,8 +36,8 @@ lvgl:
         // grid and temperature lines remain crisp above it.
         lv_obj_t *activity_background = lv_obj_create(id(history_chart_container));
         id(history_activity_bg_container) = activity_background;
-        lv_obj_set_size(activity_background, 428, 342);
-        lv_obj_set_pos(activity_background, 36, 6);
+        lv_obj_set_size(activity_background, 392, 250);
+        lv_obj_set_pos(activity_background, 40, 0);
         lv_obj_set_style_bg_opa(activity_background, LV_OPA_TRANSP, LV_PART_MAIN);
         lv_obj_set_style_border_width(activity_background, 0, LV_PART_MAIN);
         lv_obj_set_style_pad_all(activity_background, 0, LV_PART_MAIN);
@@ -47,8 +47,8 @@ lvgl:
 
         lv_obj_t *chart = lv_chart_create(id(history_chart_container));
         id(history_chart_obj) = chart;
-        lv_obj_set_size(chart, 428, 342);
-        lv_obj_set_pos(chart, 36, 6);
+        lv_obj_set_size(chart, 392, 250);
+        lv_obj_set_pos(chart, 40, 0);
         lv_obj_set_style_bg_opa(chart, LV_OPA_TRANSP, LV_PART_MAIN);
         lv_obj_set_style_border_width(chart, 0, LV_PART_MAIN);
         lv_obj_set_style_pad_all(chart, 0, LV_PART_MAIN);
@@ -72,8 +72,8 @@ lvgl:
         static const char *temperature_tick_labels[] = {"15", "17.5", "20", "22.5", "25", nullptr};
         lv_obj_t *temperature_scale = lv_scale_create(id(history_chart_container));
         id(history_scale_temperature) = temperature_scale;
-        lv_obj_set_size(temperature_scale, 36, 342);
-        lv_obj_set_pos(temperature_scale, 0, 6);
+        lv_obj_set_size(temperature_scale, 40, 250);
+        lv_obj_set_pos(temperature_scale, 0, 0);
         lv_scale_set_mode(temperature_scale, LV_SCALE_MODE_VERTICAL_LEFT);
         lv_scale_set_range(temperature_scale, 150, 250);
         lv_scale_set_total_tick_count(temperature_scale, 5);
@@ -86,8 +86,8 @@ lvgl:
         static const char *time_tick_labels[] = {"-24h", "-18h", "-12h", "-6h", "", nullptr};
         lv_obj_t *time_scale = lv_scale_create(id(history_chart_container));
         id(history_scale_time) = time_scale;
-        lv_obj_set_size(time_scale, 428, 34);
-        lv_obj_set_pos(time_scale, 36, 350);
+        lv_obj_set_size(time_scale, 392, 30);
+        lv_obj_set_pos(time_scale, 40, 254);
         lv_scale_set_mode(time_scale, LV_SCALE_MODE_HORIZONTAL_BOTTOM);
         lv_scale_set_range(time_scale, 0, 24);
         lv_scale_set_total_tick_count(time_scale, 5);
