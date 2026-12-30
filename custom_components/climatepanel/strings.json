@@ -6,7 +6,8 @@
         "description": "Choose how many rooms to display and optionally select an outdoor weather entity (recommended) or a legacy temperature sensor. Its temperature is shown on the dimmed clock screensaver.",
         "data": {
           "room_count": "Number of rooms",
-          "outside_temperature_entity": "Outdoor weather entity / legacy sensor"
+          "outside_temperature_entity": "Outdoor weather entity / legacy sensor",
+          "power_entity": "House power sensor (W or kW, optional)"
         }
       },
       "rooms": {
@@ -45,7 +46,8 @@
         "description": "Choose the number of active rooms and optionally select an outdoor weather entity (recommended) or a legacy temperature sensor. Its temperature is shown on the dimmed clock screensaver. Settings for disabled rooms are retained.",
         "data": {
           "room_count": "Number of rooms",
-          "outside_temperature_entity": "Outdoor weather entity / legacy sensor"
+          "outside_temperature_entity": "Outdoor weather entity / legacy sensor",
+          "power_entity": "House power sensor (W or kW, optional)"
         }
       },
       "rooms": {
