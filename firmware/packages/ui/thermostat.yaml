@@ -1272,7 +1272,7 @@ lvgl:
                         arc_rounded: true
                         indicator:
                           arc_width: 30
-                          arc_color: 0x66BB6A
+                          arc_color: 0x343741
                           arc_rounded: true
                         knob:
                           bg_opa: TRANSP
@@ -1294,7 +1294,7 @@ lvgl:
                         align: CENTER
                         y: -4
                         text: "-- kW"
-                        text_font: font_target
+                        text_font: font_medium
                         text_color: 0xE2E2E9
                     - label:
                         id: lbl_power_gauge_status
