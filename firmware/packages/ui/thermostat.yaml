@@ -810,15 +810,6 @@ lvgl:
                   text: "--:--"
                   text_font: font_small
                   text_color: 0xC4C6D0
-              - label:
-                  id: lbl_house_power_pill
-                  align: TOP_LEFT
-                  x: 50
-                  y: 54
-                  text: ""
-                  text_font: font_small
-                  text_color: 0xC4C6D0
-                  hidden: true
               - image:
                   id: img_wifi_strength_1
                   src: wifi_icon_1
@@ -854,6 +845,39 @@ lvgl:
                   hidden: true
                   image_recolor: 0xC4C6D0
                   image_recolor_opa: COVER
+
+        # Independent house-power pill; opens the dedicated gauge.
+        - button:
+            id: btn_house_power_pill
+            align: TOP_LEFT
+            x: 16
+            y: 56
+            width: 116
+            height: 38
+            radius: 19
+            pad_all: 0
+            bg_color: 0x282A34
+            border_width: 0
+            shadow_width: 0
+            hidden: true
+            on_click:
+              - lambda: |-
+                  id(history_page_visible) = false;
+                  lv_obj_add_flag(id(info_popup), LV_OBJ_FLAG_HIDDEN);
+                  lv_obj_add_flag(id(history_popup), LV_OBJ_FLAG_HIDDEN);
+                  lv_obj_clear_flag(id(power_popup), LV_OBJ_FLAG_HIDDEN);
+                  lv_obj_clear_flag(id(popup_overlay), LV_OBJ_FLAG_HIDDEN);
+                  lv_obj_move_foreground(id(popup_overlay));
+                  lv_obj_invalidate(lv_scr_act());
+                  lv_obj_invalidate(id(popup_overlay));
+              - script.execute: update_house_power_labels
+            widgets:
+              - label:
+                  id: lbl_house_power_pill
+                  align: CENTER
+                  text: "-- kW"
+                  text_font: font_small
+                  text_color: 0xC4C6D0
 
         # Room-specific history shortcut: same 58 px circular footprint as the chevrons.
         - button:
@@ -891,37 +915,6 @@ lvgl:
                   align: CENTER
                   image_recolor: 0xC4C6D0
                   image_recolor_opa: COVER
-
-        - button:
-            id: btn_power_gauge
-            align: TOP_RIGHT
-            x: -16
-            y: 120
-            width: 58
-            height: 58
-            radius: 29
-            pad_all: 0
-            bg_color: 0x282A34
-            border_width: 0
-            shadow_width: 0
-            on_click:
-              - lambda: |-
-                  id(history_page_visible) = false;
-                  lv_obj_add_flag(id(info_popup), LV_OBJ_FLAG_HIDDEN);
-                  lv_obj_add_flag(id(history_popup), LV_OBJ_FLAG_HIDDEN);
-                  lv_obj_clear_flag(id(power_popup), LV_OBJ_FLAG_HIDDEN);
-                  lv_obj_clear_flag(id(popup_overlay), LV_OBJ_FLAG_HIDDEN);
-                  lv_obj_move_foreground(id(popup_overlay));
-                  lv_obj_invalidate(lv_scr_act());
-                  lv_obj_invalidate(id(popup_overlay));
-              - script.execute: update_house_power_labels
-            widgets:
-              - label:
-                  id: lbl_power_gauge_button
-                  align: CENTER
-                  text: "kW"
-                  text_font: font_small
-                  text_color: 0xC4C6D0
 
         # Full-screen dimmer and modal layer. Background taps are blocked and do not dismiss.
         - obj:
@@ -1219,7 +1212,8 @@ lvgl:
                   border_color: 0x3B3E49
                   shadow_width: 0
                   pad_all: 0
-                  clickable: true
+                  clickable: false
+                  scrollable: false
                   hidden: true
                   widgets:
                     - label:
@@ -1253,53 +1247,119 @@ lvgl:
                               align: CENTER
                               image_recolor: 0xE2E2E9
                               image_recolor_opa: COVER
+                    # Fixed colour bands: green 0-3 kW, yellow 3-4 kW, red 4-5 kW.
                     - arc:
-                        id: power_gauge
+                        id: power_band_green
                         align: CENTER
-                        y: 18
-                        width: 300
-                        height: 300
+                        y: -28
+                        width: 326
+                        height: 326
                         min_value: 0
-                        max_value: 5000
-                        value: 0
+                        max_value: 1
+                        value: 1
                         start_angle: 135
-                        end_angle: 45
-                        rotation: 0
+                        end_angle: 297
                         mode: NORMAL
                         adjustable: false
-                        arc_width: 30
-                        arc_color: 0x343741
+                        arc_width: 28
+                        arc_color: 0x66BB6A
                         arc_rounded: true
                         indicator:
-                          arc_width: 30
-                          arc_color: 0x343741
+                          arc_width: 28
+                          arc_color: 0x66BB6A
                           arc_rounded: true
                         knob:
                           bg_opa: TRANSP
                           border_width: 0
-                    - line:
-                        id: power_needle
-                        x: 0
-                        y: 0
-                        width: 472
-                        height: 472
-                        points:
-                          - { x: 236, y: 254 }
-                          - { x: 236, y: 130 }
-                        line_width: 5
-                        line_color: 0x66BB6A
-                        line_rounded: true
+                    - arc:
+                        id: power_band_yellow
+                        align: CENTER
+                        y: -28
+                        width: 326
+                        height: 326
+                        min_value: 0
+                        max_value: 1
+                        value: 1
+                        start_angle: 297
+                        end_angle: 9
+                        mode: NORMAL
+                        adjustable: false
+                        arc_width: 28
+                        arc_color: 0xF2C14E
+                        arc_rounded: true
+                        indicator:
+                          arc_width: 28
+                          arc_color: 0xF2C14E
+                          arc_rounded: true
+                        knob:
+                          bg_opa: TRANSP
+                          border_width: 0
+                    - arc:
+                        id: power_band_red
+                        align: CENTER
+                        y: -28
+                        width: 326
+                        height: 326
+                        min_value: 0
+                        max_value: 1
+                        value: 1
+                        start_angle: 9
+                        end_angle: 45
+                        mode: NORMAL
+                        adjustable: false
+                        arc_width: 28
+                        arc_color: 0xE05252
+                        arc_rounded: true
+                        indicator:
+                          arc_width: 28
+                          arc_color: 0xE05252
+                          arc_rounded: true
+                        knob:
+                          bg_opa: TRANSP
+                          border_width: 0
+                    - label:
+                        id: lbl_power_threshold_0
+                        align: CENTER
+                        x: -148
+                        y: 104
+                        text: "0"
+                        text_font: font_small
+                        text_color: 0x8E9099
+                    - label:
+                        id: lbl_power_threshold_3
+                        align: CENTER
+                        x: -105
+                        y: -128
+                        text: "3 kW"
+                        text_font: font_small
+                        text_color: 0x66BB6A
+                    - label:
+                        id: lbl_power_threshold_4
+                        align: CENTER
+                        x: 105
+                        y: -128
+                        text: "4 kW"
+                        text_font: font_small
+                        text_color: 0xF2C14E
+                    - label:
+                        id: lbl_power_threshold_5
+                        align: CENTER
+                        x: 148
+                        y: 104
+                        text: "5 kW"
+                        text_font: font_small
+                        text_color: 0xE05252
                     - label:
                         id: lbl_power_gauge_value
                         align: CENTER
-                        y: -4
+                        y: 128
                         text: "-- kW"
-                        text_font: font_medium
+                        text_font: font_large
                         text_color: 0xE2E2E9
                     - label:
                         id: lbl_power_gauge_status
                         align: CENTER
-                        y: 145
+                        y: 174
                         text: "Waiting for power data"
                         text_font: font_medium
                         text_color: 0xC4C6D0
