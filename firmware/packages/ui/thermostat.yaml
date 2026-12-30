@@ -1373,8 +1373,9 @@ lvgl:
                     - label:
                         id: lbl_power_today
                         align: CENTER
+                        x: -90
                         y: 245
-                        width: 190
+                        width: 170
                         text_align: CENTER
                         text: "Today  -- kWh"
                         text_font: font_small
@@ -1382,9 +1383,9 @@ lvgl:
                     - label:
                         id: lbl_power_yesterday
                         align: CENTER
-                        x: 112
+                        x: 90
                         y: 245
-                        width: 150
+                        width: 170
                         text_align: CENTER
                         text: "Yesterday  -- kWh"
                         text_font: font_small
