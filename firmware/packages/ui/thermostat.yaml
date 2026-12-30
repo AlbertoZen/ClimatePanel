@@ -1277,6 +1277,18 @@ lvgl:
                         knob:
                           bg_opa: TRANSP
                           border_width: 0
+                    - line:
+                        id: power_needle
+                        x: 0
+                        y: 0
+                        width: 472
+                        height: 472
+                        points:
+                          - { x: 236, y: 254 }
+                          - { x: 236, y: 130 }
+                        line_width: 5
+                        line_color: 0x66BB6A
+                        line_rounded: true
                     - label:
                         id: lbl_power_gauge_value
                         align: CENTER
