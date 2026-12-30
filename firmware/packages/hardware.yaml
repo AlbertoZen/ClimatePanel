@@ -1,5 +1,5 @@
 esphome:
-  min_version: 2026.9.0
+  min_version: 2026.12.3
   build_flags:
     - "-DLV_USE_SNAPSHOT=1"
     - "-DLV_USE_CHART=1"
