@@ -176,10 +176,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 )
             else:
                 room_target, master_target = room["target_temperature"], master["target_temperature"]
-                values_match = (
-                    room_target is not None and master_target is not None
-                    and abs(room_target - master_target) <= 0.1
-                )
+                if room_target is None or master_target is None:
+                    if sync_status != "out_of_sync":
+                        sync_status = "unknown"
+                    continue
+                values_match = abs(room_target - master_target) <= 0.1
             if not values_match:
                 sync_status = "out_of_sync"
                 break
