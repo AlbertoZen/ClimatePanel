@@ -277,7 +277,7 @@ script:
           const float angle = (150.0f + (kw / 5.0f) * 240.0f) * 0.01745329252f;
           const float cx = 236.0f;
           const float cy = 192.0f;
-          const float radius = 135.0f;
+          const float radius = 120.0f;
           static lv_point_precise_t needle_points[2];
           needle_points[0].x = static_cast<lv_coord_t>(cx);
           needle_points[0].y = static_cast<lv_coord_t>(cy);
@@ -303,13 +303,13 @@ script:
       - lvgl.label.update:
           id: lbl_power_today
           text: !lambda |-
-            if (isnan(id(energy_today_kwh))) return std::string("-- kWh");
-            return str_sprintf("%.1f kWh", id(energy_today_kwh));
+            if (isnan(id(energy_today_kwh))) return std::string("Today  -- kWh");
+            return str_sprintf("Today  %.1f kWh", id(energy_today_kwh));
       - lvgl.label.update:
           id: lbl_power_yesterday
           text: !lambda |-
-            if (isnan(id(energy_yesterday_kwh))) return std::string("-- kWh");
-            return str_sprintf("%.1f kWh", id(energy_yesterday_kwh));
+            if (isnan(id(energy_yesterday_kwh))) return std::string("Yesterday  -- kWh");
+            return str_sprintf("Yesterday  %.1f kWh", id(energy_yesterday_kwh));
       - lvgl.label.update:
           id: lbl_house_power_pill
           text: !lambda |-
