@@ -8,7 +8,7 @@ lvgl:
             id: clock_screen_group
             align: CENTER
             width: 440
-            height: 420
+            height: 450
             bg_opa: TRANSP
             border_width: 0
             pad_all: 0
