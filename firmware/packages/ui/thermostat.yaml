@@ -1316,7 +1316,9 @@ lvgl:
                         id: lbl_power_threshold_0
                         align: CENTER
                         x: -164
-                        y: 115
+                        y: -18
+                        width: 48
+                        text_align: CENTER
                         text: "0"
                         text_font: font_small
                         text_color: 0x8E9099
@@ -1325,6 +1327,8 @@ lvgl:
                         align: CENTER
                         x: 70
                         y: -153
+                        width: 56
+                        text_align: CENTER
                         text: "3 kW"
                         text_font: font_small
                         text_color: 0x66BB6A
@@ -1333,6 +1337,8 @@ lvgl:
                         align: CENTER
                         x: 139
                         y: -78
+                        width: 56
+                        text_align: CENTER
                         text: "4 kW"
                         text_font: font_small
                         text_color: 0xF2C14E
@@ -1340,7 +1346,9 @@ lvgl:
                         id: lbl_power_threshold_5
                         align: CENTER
                         x: 164
-                        y: 115
+                        y: -18
+                        width: 56
+                        text_align: CENTER
                         text: "5 kW"
                         text_font: font_small
                         text_color: 0xE05252
@@ -1348,6 +1356,8 @@ lvgl:
                         id: lbl_power_gauge_value
                         align: CENTER
                         y: 164
+                        width: 280
+                        text_align: CENTER
                         text: "-- kW"
                         text_font: font_power_value
                         text_color: 0xE2E2E9
@@ -1355,6 +1365,8 @@ lvgl:
                         id: lbl_power_gauge_status
                         align: CENTER
                         y: 207
+                        width: 320
+                        text_align: CENTER
                         text: "Waiting for power data"
                         text_font: font_medium
                         text_color: 0xC4C6D0
