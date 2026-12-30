@@ -25,6 +25,11 @@ font:
     bpp: 4
     glyphs: '0123456789'
   - file: "gfonts://Google Sans Flex@500"
+    id: font_power_value
+    size: 54
+    bpp: 4
+    glyphs: '0123456789.- kW'
+  - file: "gfonts://Google Sans Flex@500"
     id: font_target_unit
     size: 30
     bpp: 4
