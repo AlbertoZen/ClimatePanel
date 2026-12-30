@@ -292,7 +292,7 @@ script:
           text: !lambda |-
             const float power = id(house_power_w);
             if (isnan(power)) return std::string("--.-- kW");
-            return str_sprintf("%.2f kW", power / 1000.0f);
+            return str_sprintf("%.0f W", power);
       - lvgl.label.update:
           id: lbl_power_gauge_status
           text: !lambda |-
