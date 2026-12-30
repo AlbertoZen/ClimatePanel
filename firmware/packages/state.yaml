@@ -169,6 +169,14 @@ globals:
     type: float
     restore_value: no
     initial_value: 'NAN'
+  - id: house_power_w
+    type: float
+    restore_value: no
+    initial_value: 'NAN'
+  - id: master_sync_status
+    type: std::string
+    restore_value: no
+    initial_value: '"unknown"'
 
 time:
   - platform: homeassistant
