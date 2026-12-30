@@ -1312,47 +1312,57 @@ lvgl:
                         knob:
                           bg_opa: TRANSP
                           border_width: 0
-                    # Straight radial separators between the three coloured ranges.
+                    # Straight radial separators across the band thickness.
                     - line:
                         id: power_separator_3
                         points:
                           - {x: 290, y: 71}
                           - {x: 304, y: 40}
-                        line_width: 3
+                        line_width: 5
                         line_color: 0x111318
+                        line_rounded: false
                     - line:
                         id: power_separator_4
                         points:
-                          - {x: 362, y: 151}
-                          - {x: 394, y: 141}
-                        line_width: 3
+                          - {x: 367, y: 137}
+                          - {x: 395, y: 147}
+                        line_width: 5
                         line_color: 0x111318
-                    # Needle: thicker shaft, contrasting counterweight and broad pivot.
+                        line_rounded: false
+                    # Layered needle with a dark outline and bright shaft.
+                    - line:
+                        id: power_needle_outline
+                        points:
+                          - {x: 236, y: 192}
+                          - {x: 116, y: 192}
+                        line_width: 16
+                        line_color: 0x263344
+                        line_rounded: true
                     - line:
                         id: power_needle
                         points:
                           - {x: 236, y: 192}
-                          - {x: 236, y: 72}
-                        line_width: 11
+                          - {x: 116, y: 192}
+                        line_width: 8
                         line_color: 0xF4F6FA
                         line_rounded: true
                     - obj:
                         id: power_needle_hub
                         align: CENTER
                         y: -44
-                        width: 28
-                        height: 28
-                        radius: 14
+                        width: 30
+                        height: 30
+                        radius: 15
                         bg_color: 0xF4F6FA
                         border_width: 4
-                        border_color: 0x586171
+                        border_color: 0x263344
                         shadow_width: 0
                     # Threshold values are placed outside the dial, clear of the bands.
                     - label:
                         id: lbl_power_threshold_0
                         align: CENTER
-                        x: -164
-                        y: 112
+                        x: -145
+                        y: 105
                         text: "0"
                         text_font: font_small
                         text_color: 0xA8ABB6
@@ -1367,16 +1377,16 @@ lvgl:
                     - label:
                         id: lbl_power_threshold_4
                         align: CENTER
-                        x: 174
-                        y: -92
+                        x: 150
+                        y: -88
                         text: "4"
                         text_font: font_small
                         text_color: 0xF2C14E
                     - label:
                         id: lbl_power_threshold_5
                         align: CENTER
-                        x: 164
-                        y: 112
+                        x: 145
+                        y: 105
                         text: "5"
                         text_font: font_small
                         text_color: 0xE05252
@@ -1401,7 +1411,7 @@ lvgl:
                     - label:
                         id: lbl_power_today
                         align: CENTER
-                        x: -110
+                        x: 110
                         y: 190
                         width: 210
                         text_align: CENTER
@@ -1412,7 +1422,7 @@ lvgl:
                     - label:
                         id: lbl_power_yesterday
                         align: CENTER
-                        x: 110
+                        x: -110
                         y: 190
                         width: 210
                         text_align: CENTER
