@@ -38,6 +38,8 @@ script:
                     ? NAN : payload["outside_temperature"].as<float>();
                 id(master_sync_status) = payload["master_sync_status"].as<std::string>();
                 id(house_power_w) = payload["power_w"].isNull() ? NAN : payload["power_w"].as<float>();
+                id(energy_today_kwh) = payload["energy_today_kwh"].isNull() ? NAN : payload["energy_today_kwh"].as<float>();
+                id(energy_yesterday_kwh) = payload["energy_yesterday_kwh"].isNull() ? NAN : payload["energy_yesterday_kwh"].as<float>();
 
                 const JsonObjectConst room = rooms[id(active_climate_index)].as<JsonObjectConst>();
                 id(active_climate_entity) = room["entity_id"].as<std::string>();
