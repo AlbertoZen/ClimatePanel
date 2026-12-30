@@ -1242,25 +1242,25 @@ lvgl:
                               align: CENTER
                               image_recolor: 0xE2E2E9
                               image_recolor_opa: COVER
-                    # Fixed colour bands: green 0-3 kW, yellow 3-4 kW, red 4-5 kW.
+                    # Upper semicircle: fixed green (0-3 kW), yellow (3-4 kW), red (4-5 kW).
                     - arc:
                         id: power_band_green
                         align: CENTER
-                        y: -28
-                        width: 326
-                        height: 326
+                        y: -34
+                        width: 310
+                        height: 310
                         min_value: 0
                         max_value: 1
                         value: 1
-                        start_angle: 135
-                        end_angle: 297
+                        start_angle: 180
+                        end_angle: 288
                         mode: NORMAL
                         adjustable: false
-                        arc_width: 28
+                        arc_width: 26
                         arc_color: 0x66BB6A
                         arc_rounded: true
                         indicator:
-                          arc_width: 28
+                          arc_width: 26
                           arc_color: 0x66BB6A
                           arc_rounded: true
                         knob:
@@ -1269,21 +1269,21 @@ lvgl:
                     - arc:
                         id: power_band_yellow
                         align: CENTER
-                        y: -28
-                        width: 326
-                        height: 326
+                        y: -34
+                        width: 310
+                        height: 310
                         min_value: 0
                         max_value: 1
                         value: 1
-                        start_angle: 297
-                        end_angle: 9
+                        start_angle: 288
+                        end_angle: 324
                         mode: NORMAL
                         adjustable: false
-                        arc_width: 28
+                        arc_width: 26
                         arc_color: 0xF2C14E
                         arc_rounded: true
                         indicator:
-                          arc_width: 28
+                          arc_width: 26
                           arc_color: 0xF2C14E
                           arc_rounded: true
                         knob:
@@ -1292,21 +1292,21 @@ lvgl:
                     - arc:
                         id: power_band_red
                         align: CENTER
-                        y: -28
-                        width: 326
-                        height: 326
+                        y: -34
+                        width: 310
+                        height: 310
                         min_value: 0
                         max_value: 1
                         value: 1
-                        start_angle: 9
-                        end_angle: 45
+                        start_angle: 324
+                        end_angle: 0
                         mode: NORMAL
                         adjustable: false
-                        arc_width: 28
+                        arc_width: 26
                         arc_color: 0xE05252
                         arc_rounded: true
                         indicator:
-                          arc_width: 28
+                          arc_width: 26
                           arc_color: 0xE05252
                           arc_rounded: true
                         knob:
@@ -1315,46 +1315,46 @@ lvgl:
                     - label:
                         id: lbl_power_threshold_0
                         align: CENTER
-                        x: -148
-                        y: 104
+                        x: -164
+                        y: 115
                         text: "0"
                         text_font: font_small
                         text_color: 0x8E9099
                     - label:
                         id: lbl_power_threshold_3
                         align: CENTER
-                        x: -105
-                        y: -128
+                        x: 70
+                        y: -153
                         text: "3 kW"
                         text_font: font_small
                         text_color: 0x66BB6A
                     - label:
                         id: lbl_power_threshold_4
                         align: CENTER
-                        x: 105
-                        y: -128
+                        x: 139
+                        y: -78
                         text: "4 kW"
                         text_font: font_small
                         text_color: 0xF2C14E
                     - label:
                         id: lbl_power_threshold_5
                         align: CENTER
-                        x: 148
-                        y: 104
+                        x: 164
+                        y: 115
                         text: "5 kW"
                         text_font: font_small
                         text_color: 0xE05252
                     - label:
                         id: lbl_power_gauge_value
                         align: CENTER
-                        y: 128
+                        y: 164
                         text: "-- kW"
-                        text_font: font_target
+                        text_font: font_power_value
                         text_color: 0xE2E2E9
                     - label:
                         id: lbl_power_gauge_status
                         align: CENTER
-                        y: 174
+                        y: 207
                         text: "Waiting for power data"
                         text_font: font_medium
                         text_color: 0xC4C6D0
