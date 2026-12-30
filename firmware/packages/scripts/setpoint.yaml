@@ -19,7 +19,10 @@ script:
 
           // Keep the optimistic local setpoint while an adjustment is pending.
           // Recorder/config snapshots can lag behind the climate service call.
-          if (!id(setpoint_adjusting) && !isnan(active_val)) {
+          // Keep the optimistic setpoint while a request is pending. In dual mode,
+          // allow switching between low/high sides unless the arc is actively dragged.
+          if ((!id(setpoint_adjusting) || (dual_valid && !id(setpoint_arc_user_changed))) &&
+              !isnan(active_val)) {
             id(active_target_tenths) = ((int)round(active_val * 2.0f)) * 5;
           }
 
@@ -192,6 +195,23 @@ script:
       current_high: float
       source: string
     then:
+      # Update optimistic state immediately, before the debounce delay.
+      - lambda: |-
+          id(setpoint_adjusting) = true;
+          id(setpoint_awaiting_confirm) = false;
+          id(setpoint_expected_tenths) = target_tenths;
+          id(setpoint_expected_dual) = dual_setpoint;
+          id(setpoint_expected_high) = edit_high;
+          if (dual_setpoint) {
+            const float value = target_tenths / 10.0f;
+            if (edit_high) {
+              id(active_target_temp_high) = value;
+              lv_label_set_text(id(lbl_dual_high), str_sprintf("C %.1f°", value).c_str());
+            } else {
+              id(active_target_temp_low) = value;
+              lv_label_set_text(id(lbl_dual_low), str_sprintf("H %.1f°", value).c_str());
+            }
+          }
       - delay: 700ms
       - lambda: |-
           ESP_LOGI("setpoint_diag",
@@ -199,6 +219,7 @@ script:
                    source.c_str(), climate_entity.c_str(),
                    target_tenths / 10.0f);
           id(setpoint_action_done) = false;
+          id(setpoint_action_failed) = false;
       - if:
           condition:
             lambda: 'return dual_setpoint;'
@@ -257,7 +278,15 @@ script:
                          climate_entity.c_str(), target_tenths / 10.0f);
       - lambda: |-
           id(setpoint_requests_pending) = 0;
-          id(setpoint_expected_tenths) = target_tenths;
+          if (!id(setpoint_action_done) || id(setpoint_action_failed)) {
+            // Rejected or timed out: return to Home Assistant's reported values.
+            id(setpoint_adjusting) = false;
+            id(setpoint_awaiting_confirm) = false;
+          } else {
+            // Service completed; keep the optimistic value until the state update arrives.
+            id(setpoint_awaiting_confirm) = true;
+            id(setpoint_confirm_started_ms) = millis();
+          }
           ESP_LOGI("setpoint_diag",
                    "Final setpoint request finished: target=%.1f",
                    target_tenths / 10.0f);
