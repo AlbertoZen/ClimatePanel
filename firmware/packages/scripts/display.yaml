@@ -177,6 +177,16 @@ script:
             if (power <= 3000.0f) return std::string("Normal load");
             if (power <= 4000.0f) return std::string("High load");
             return std::string("Very high load");
+      - lvgl.label.update:
+          id: lbl_power_today
+          text: !lambda |-
+            if (isnan(id(energy_today_kwh))) return std::string("Today  -- kWh");
+            return str_sprintf("Today  %.1f kWh", id(energy_today_kwh));
+      - lvgl.label.update:
+          id: lbl_power_yesterday
+          text: !lambda |-
+            if (isnan(id(energy_yesterday_kwh))) return std::string("Yesterday  -- kWh");
+            return str_sprintf("Yesterday  %.1f kWh", id(energy_yesterday_kwh));
       - lambda: |-
           const float power = id(house_power_w);
           if (isnan(power)) {
