@@ -39,7 +39,7 @@ lvgl:
               - obj:
                   id: clock_env_pill
                   align: TOP_MID
-                  y: 335
+                  y: 318
                   width: 440
                   height: 32
                   bg_opa: TRANSP
@@ -77,7 +77,7 @@ lvgl:
               - obj:
                   id: clock_outside_pill
                   align: TOP_MID
-                  y: 375
+                  y: 354
                   width: 440
                   height: 28
                   bg_opa: TRANSP
