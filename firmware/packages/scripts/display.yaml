@@ -191,6 +191,33 @@ script:
           lv_obj_set_style_arc_color(id(power_gauge), lv_color_hex(color), LV_PART_INDICATOR);
           lv_obj_set_style_text_color(id(lbl_power_gauge_status), lv_color_hex(color), LV_PART_MAIN);
       - lvgl.label.update:
+          id: lbl_power_gauge_value
+          text: !lambda |-
+            const float power = id(house_power_w);
+            if (isnan(power)) return std::string("-- kW");
+            return str_sprintf("%.2f kW", power / 1000.0f);
+      - lvgl.label.update:
+          id: lbl_power_gauge_status
+          text: !lambda |-
+            const float power = id(house_power_w);
+            if (isnan(power)) return std::string("Waiting for power data");
+            if (power <= 3000.0f) return std::string("Normal load");
+            if (power <= 4000.0f) return std::string("High load");
+            return std::string("Very high load");
+      - lambda: |-
+          const float power = id(house_power_w);
+          if (isnan(power)) {
+            lv_obj_add_flag(id(lbl_house_power_pill), LV_OBJ_FLAG_HIDDEN);
+            lv_arc_set_value(id(power_gauge), 0);
+            return;
+          }
+          lv_obj_clear_flag(id(lbl_house_power_pill), LV_OBJ_FLAG_HIDDEN);
+          const int value = (int) fmaxf(0.0f, fminf(5000.0f, power));
+          lv_arc_set_value(id(power_gauge), value);
+          const uint32_t color = power <= 3000.0f ? 0x66BB6A : (power <= 4000.0f ? 0xF2C14E : 0xE05252);
+          lv_obj_set_style_arc_color(id(power_gauge), lv_color_hex(color), LV_PART_INDICATOR);
+          lv_obj_set_style_text_color(id(lbl_power_gauge_status), lv_color_hex(color), LV_PART_MAIN);
+      - lvgl.label.update:
           id: lbl_clock_screen_power
           text: !lambda |-
             const float power = id(house_power_w);
