@@ -466,6 +466,7 @@ lvgl:
                         int next_val = id(active_target_tenths) + 5;
                         if (next_val > 320) next_val = 320;
                         id(active_target_tenths) = next_val;
+                        id(setpoint_expected_tenths) = next_val;
                         id(setpoint_requests_pending) = 1;
                         ESP_LOGI("setpoint_diag",
                                  "Plus button: local target=%.1f pending=%d",
