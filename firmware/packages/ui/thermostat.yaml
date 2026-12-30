@@ -1246,9 +1246,9 @@ lvgl:
                     - arc:
                         id: power_band_green
                         align: CENTER
-                        y: -34
-                        width: 270
-                        height: 270
+                        y: -24
+                        width: 260
+                        height: 260
                         min_value: 0
                         max_value: 1
                         value: 1
@@ -1258,20 +1258,20 @@ lvgl:
                         adjustable: false
                         arc_width: 24
                         arc_color: 0x55B879
-                        arc_rounded: true
+                        arc_rounded: false
                         indicator:
                           arc_width: 24
                           arc_color: 0x55B879
-                          arc_rounded: true
+                          arc_rounded: false
                         knob:
                           bg_opa: TRANSP
                           border_width: 0
                     - arc:
                         id: power_band_yellow
                         align: CENTER
-                        y: -34
-                        width: 270
-                        height: 270
+                        y: -24
+                        width: 260
+                        height: 260
                         min_value: 0
                         max_value: 1
                         value: 1
@@ -1281,20 +1281,20 @@ lvgl:
                         adjustable: false
                         arc_width: 24
                         arc_color: 0xF2C14E
-                        arc_rounded: true
+                        arc_rounded: false
                         indicator:
                           arc_width: 24
                           arc_color: 0xF2C14E
-                          arc_rounded: true
+                          arc_rounded: false
                         knob:
                           bg_opa: TRANSP
                           border_width: 0
                     - arc:
                         id: power_band_red
                         align: CENTER
-                        y: -34
-                        width: 270
-                        height: 270
+                        y: -24
+                        width: 260
+                        height: 260
                         min_value: 0
                         max_value: 1
                         value: 1
@@ -1304,31 +1304,14 @@ lvgl:
                         adjustable: false
                         arc_width: 24
                         arc_color: 0xE05252
-                        arc_rounded: true
+                        arc_rounded: false
                         indicator:
                           arc_width: 24
                           arc_color: 0xE05252
-                          arc_rounded: true
+                          arc_rounded: false
                         knob:
                           bg_opa: TRANSP
                           border_width: 0
-                    # Straight radial separators across the band thickness.
-                    - line:
-                        id: power_separator_3
-                        points:
-                          - {x: 269, y: 70}
-                          - {x: 279, y: 49}
-                        line_width: 5
-                        line_color: 0x111318
-                        line_rounded: false
-                    - line:
-                        id: power_separator_4
-                        points:
-                          - {x: 329, y: 132}
-                          - {x: 352, y: 125}
-                        line_width: 5
-                        line_color: 0x111318
-                        line_rounded: false
                     # Layered needle with a dark outline and bright shaft.
                     - line:
                         id: power_needle_outline
@@ -1349,7 +1332,7 @@ lvgl:
                     - obj:
                         id: power_needle_hub
                         align: CENTER
-                        y: -34
+                        y: -24
                         width: 30
                         height: 30
                         radius: 15
@@ -1393,7 +1376,7 @@ lvgl:
                     - label:
                         id: lbl_power_gauge_value
                         align: CENTER
-                        y: 92
+                        y: 91
                         width: 300
                         text_align: CENTER
                         text: "--.-- kW"
@@ -1409,27 +1392,48 @@ lvgl:
                         text_font: font_small
                         text_color: 0xA8ABB6
                     - label:
-                        id: lbl_power_today
+                        id: lbl_power_yesterday_caption
                         align: CENTER
-                        x: 110
-                        y: 174
-                        width: 210
+                        x: -104
+                        y: 151
+                        width: 180
                         text_align: CENTER
-                        long_mode: CLIP
-                        text: "Today  -- kWh"
+                        text: "Yesterday"
                         text_font: font_small
-                        text_color: 0xE8EAF0
+                        text_color: 0x8E9099
+                    - label:
+                        id: lbl_power_today_caption
+                        align: CENTER
+                        x: 104
+                        y: 151
+                        width: 180
+                        text_align: CENTER
+                        text: "Today"
+                        text_font: font_small
+                        text_color: 0x8E9099
                     - label:
                         id: lbl_power_yesterday
                         align: CENTER
-                        x: -110
-                        y: 190
-                        width: 210
+                        x: -104
+                        y: 179
+                        width: 180
                         text_align: CENTER
                         long_mode: CLIP
-                        text: "Yesterday  -- kWh"
+                        text: "-- kWh"
                         text_font: font_small
                         text_color: 0xE8EAF0
+                    - label:
+                        id: lbl_power_today
+                        align: CENTER
+                        x: 104
+                        y: 179
+                        width: 180
+                        text_align: CENTER
+                        long_mode: CLIP
+                        text: "-- kWh"
+                        text_font: font_small
+                        text_color: 0xE8EAF0
+
 
               - obj:
                   id: history_popup
