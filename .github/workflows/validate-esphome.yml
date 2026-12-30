@@ -125,6 +125,13 @@ jobs:
           assert "glyphs: '0123456789.-+/°%•()[]_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz: '" in firmware
           assert "glyphs: '0123456789.-+/°%•()_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz: '" in firmware
           assert 'id: lbl_diag_firmware' in firmware
+          assert 'id: img_mode_off_icon' in firmware
+          assert 'id: lbl_master_sync' in firmware
+          assert 'id: lbl_house_power' in firmware
+          assert 'id: lbl_clock_screen_power' in firmware
+          assert '"master_sync_status": sync_status' in integration
+          assert '"power_w": power_w' in integration
+          assert '"power_entity": None' in config_flow
           assert 'text: "${build_identifier}"' in firmware
           assert 'lv_obj_set_style_text_color(id(lbl_diag_firmware_label), primary, LV_PART_MAIN);' in firmware
           assert 'lv_obj_set_style_text_color(id(lbl_diag_firmware), primary, LV_PART_MAIN);' in firmware
