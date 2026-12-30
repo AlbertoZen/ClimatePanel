@@ -760,7 +760,7 @@ lvgl:
             x: -16
             y: 12
             width: 179
-            height: 34
+            height: 58
             radius: 17
             bg_color: 0x282A34
             border_width: 0
@@ -807,6 +807,14 @@ lvgl:
                   text: "--:--"
                   text_font: font_small
                   text_color: 0xC4C6D0
+              - label:
+                  id: lbl_house_power_pill
+                  align: BOTTOM_MID
+                  y: -3
+                  text: ""
+                  text_font: font_small
+                  text_color: 0xC4C6D0
+                  hidden: true
               - image:
                   id: img_wifi_strength_1
                   src: wifi_icon_1
@@ -846,7 +854,7 @@ lvgl:
             id: btn_climate_history
             align: TOP_RIGHT
             x: -16
-            y: 56
+            y: 80
             width: 58
             height: 58
             radius: 29
@@ -877,6 +885,37 @@ lvgl:
                   align: CENTER
                   image_recolor: 0xC4C6D0
                   image_recolor_opa: COVER
+
+        - button:
+            id: btn_power_gauge
+            align: TOP_RIGHT
+            x: -16
+            y: 144
+            width: 58
+            height: 58
+            radius: 29
+            pad_all: 0
+            bg_color: 0x282A34
+            border_width: 0
+            shadow_width: 0
+            on_click:
+              - lambda: |-
+                  id(history_page_visible) = false;
+                  lv_obj_add_flag(id(info_popup), LV_OBJ_FLAG_HIDDEN);
+                  lv_obj_add_flag(id(history_popup), LV_OBJ_FLAG_HIDDEN);
+                  lv_obj_clear_flag(id(power_popup), LV_OBJ_FLAG_HIDDEN);
+                  lv_obj_clear_flag(id(popup_overlay), LV_OBJ_FLAG_HIDDEN);
+                  lv_obj_move_foreground(id(popup_overlay));
+                  lv_obj_invalidate(lv_scr_act());
+                  lv_obj_invalidate(id(popup_overlay));
+              - script.execute: update_house_power_labels
+            widgets:
+              - label:
+                  id: lbl_power_gauge_button
+                  align: CENTER
+                  text: "kW"
+                  text_font: font_small
+                  text_color: 0xC4C6D0
 
         # Full-screen dimmer and modal layer. Background taps are blocked and do not dismiss.
         - obj:
@@ -1162,6 +1201,95 @@ lvgl:
                               align: CENTER
                               image_recolor: 0xE2E2E9
                               image_recolor_opa: COVER
+              - obj:
+                  id: power_popup
+                  align: CENTER
+                  width: 472
+                  height: 472
+                  radius: 22
+                  bg_color: 0x111318
+                  bg_opa: COVER
+                  border_width: 1
+                  border_color: 0x3B3E49
+                  shadow_width: 0
+                  pad_all: 0
+                  clickable: true
+                  hidden: true
+                  widgets:
+                    - label:
+                        id: lbl_power_title
+                        align: TOP_LEFT
+                        x: 28
+                        y: 20
+                        text: "House power"
+                        text_font: font_medium
+                        text_color: 0xE2E2E9
+                    - button:
+                        id: btn_power_close
+                        align: TOP_RIGHT
+                        x: -16
+                        y: 12
+                        width: 58
+                        height: 58
+                        radius: 29
+                        pad_all: 0
+                        bg_color: 0x282A34
+                        border_width: 0
+                        shadow_width: 0
+                        on_click:
+                          - lambda: |-
+                              lv_obj_add_flag(id(power_popup), LV_OBJ_FLAG_HIDDEN);
+                              lv_obj_add_flag(id(popup_overlay), LV_OBJ_FLAG_HIDDEN);
+                        widgets:
+                          - image:
+                              id: img_power_close
+                              src: close_icon
+                              align: CENTER
+                              image_recolor: 0xE2E2E9
+                              image_recolor_opa: COVER
+                    - arc:
+                        id: power_gauge
+                        align: CENTER
+                        y: 18
+                        width: 300
+                        height: 300
+                        min_value: 0
+                        max_value: 5000
+                        value: 0
+                        start_angle: 135
+                        end_angle: 45
+                        arc_width: 30
+                        arc_color: 0x343741
+                        arc_rounded: true
+                        indicator:
+                          arc_width: 30
+                          arc_color: 0x66BB6A
+                          arc_rounded: true
+                        knob:
+                          bg_opa: TRANSP
+                          border_width: 0
+                    - label:
+                        id: lbl_power_gauge_value
+                        align: CENTER
+                        y: -4
+                        text: "-- kW"
+                        text_font: font_target
+                        text_color: 0xE2E2E9
+                    - label:
+                        id: lbl_power_gauge_scale
+                        align: CENTER
+                        y: 62
+                        text: "0                         5 kW"
+                        text_font: font_small
+                        text_color: 0x8E9099
+                    - label:
+                        id: lbl_power_gauge_status
+                        align: CENTER
+                        y: 145
+                        text: "Waiting for power data"
+                        text_font: font_medium
+                        text_color: 0xC4C6D0
+
               - obj:
                   id: history_popup
                   align: CENTER
