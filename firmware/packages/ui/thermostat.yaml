@@ -1354,7 +1354,7 @@ lvgl:
                         align: CENTER
                         y: 128
                         text: "-- kW"
-                        text_font: font_large
+                        text_font: font_target
                         text_color: 0xE2E2E9
                     - label:
                         id: lbl_power_gauge_status
