@@ -38,6 +38,8 @@ script:
                     ? NAN : payload["outside_temperature"].as<float>();
                 id(master_sync_status) = payload["master_sync_status"].as<std::string>();
                 id(house_power_w) = payload["power_w"].isNull() ? NAN : payload["power_w"].as<float>();
+                id(power_page_title) = payload["power_page_title"].isNull() ? "House power" : payload["power_page_title"].as<std::string>();
+                id(power_pill_icon) = payload["power_pill_icon"].isNull() ? "bolt" : payload["power_pill_icon"].as<std::string>();
                 id(energy_today_kwh) = payload["energy_today_kwh"].isNull() ? NAN : payload["energy_today_kwh"].as<float>();
                 id(energy_yesterday_kwh) = payload["energy_yesterday_kwh"].isNull() ? NAN : payload["energy_yesterday_kwh"].as<float>();
 
