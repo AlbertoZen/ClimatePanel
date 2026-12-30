@@ -780,9 +780,8 @@ lvgl:
             widgets:
               - label:
                   id: lbl_clock
-                  align: TOP_LEFT
-                  x: 7
-                  y: 3
+                  align: LEFT_MID
+                  x: 1
                   width: 58
                   text: "-- ---"
                   text_font: font_small
@@ -790,9 +789,8 @@ lvgl:
               # A real LVGL circle avoids unsupported middle-dot glyphs in the font.
               - obj:
                   id: clock_date_separator
-                  align: TOP_LEFT
+                  align: LEFT_MID
                   x: 65
-                  y: 17
                   width: 4
                   height: 4
                   radius: 2
@@ -802,10 +800,9 @@ lvgl:
                   pad_all: 0
               - label:
                   id: lbl_clock_time
-                  align: TOP_LEFT
+                  align: LEFT_MID
                   # Keep the time in place; move the date and separator closer to it.
                   x: 81
-                  y: 3
                   width: 55
                   text: "--:--"
                   text_font: font_small
@@ -813,8 +810,7 @@ lvgl:
               - image:
                   id: img_wifi_strength_1
                   src: wifi_icon_1
-                  align: TOP_RIGHT
-                  y: 3
+                  align: RIGHT_MID
                   # Keep the Wi-Fi glyph at its preferred 1 px right inset.
                   x: -1
                   hidden: true
@@ -823,8 +819,7 @@ lvgl:
               - image:
                   id: img_wifi_strength_2
                   src: wifi_icon_2
-                  align: TOP_RIGHT
-                  y: 3
+                  align: RIGHT_MID
                   x: -1
                   hidden: true
                   image_recolor: 0xC4C6D0
