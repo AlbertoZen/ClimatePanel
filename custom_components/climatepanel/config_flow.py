@@ -62,6 +62,8 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "outside_temperature_entity": None,
     "power_entity": None,
     "energy_entity": None,
+    "power_page_title": "House power",
+    "power_pill_icon": "bolt",
 }
 
 
@@ -90,6 +92,17 @@ def _build_count_schema(current: dict[str, Any]) -> vol.Schema:
     schema[power_key] = selector.EntitySelector({"domain": "sensor"})
     energy_key = (vol.Optional("energy_entity", default=energy_entity) if energy_entity else vol.Optional("energy_entity"))
     schema[energy_key] = selector.EntitySelector({"domain": "sensor"})
+    title = str(current.get("power_page_title") or "House power")
+    schema[vol.Optional("power_page_title", default=title)] = selector.TextSelector({"type": "text"})
+    icon = str(current.get("power_pill_icon") or "bolt")
+    schema[vol.Required("power_pill_icon", default=icon)] = selector.SelectSelector({
+        "options": [
+            {"label": "Lightning bolt", "value": "bolt"},
+            {"label": "Flash", "value": "flash"},
+            {"label": "Power", "value": "power"},
+        ],
+        "mode": "dropdown",
+    })
     return vol.Schema(schema)
 
 
@@ -220,6 +233,8 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     "outside_temperature_entity": outside_entity or None,
                     "power_entity": power_entity,
                     "energy_entity": energy_entity,
+                    "power_page_title": str(user_input.get("power_page_title") or "House power").strip(),
+                    "power_pill_icon": user_input.get("power_pill_icon") or "bolt",
                 }
                 return await self.async_step_rooms()
 
@@ -301,6 +316,8 @@ class ClimatePanelOptionsFlow(config_entries.OptionsFlow):
                     "outside_temperature_entity": outside_entity or None,
                     "power_entity": power_entity,
                     "energy_entity": energy_entity,
+                    "power_page_title": str(user_input.get("power_page_title") or "House power").strip(),
+                    "power_pill_icon": user_input.get("power_pill_icon") or "bolt",
                 }
                 return await self.async_step_rooms()
 
