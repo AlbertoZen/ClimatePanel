@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import logging
 import math
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 from functools import partial
 from typing import Any
 
@@ -74,6 +74,79 @@ def _state_attributes(state: Any) -> dict[str, Any]:
 def _entry_settings(entry: ConfigEntry) -> dict[str, Any]:
     """Return the latest editable settings, falling back to initial setup data."""
     return dict(entry.options or entry.data)
+
+
+async def _daily_energy_totals(
+    hass: HomeAssistant, entity_id: str | None
+) -> tuple[float | None, float | None]:
+    """Read today's and yesterday's kWh from Recorder history.
+
+    Supports both a daily-resetting energy sensor and a monotonically
+    increasing lifetime energy counter.
+    """
+    if not entity_id:
+        return None, None
+
+    state = hass.states.get(entity_id)
+    if state is None:
+        return None, None
+    attrs = _state_attributes(state)
+    unit = str(attrs.get("unit_of_measurement", "")).lower()
+    if unit not in {"kwh", "kw·h", "kilowatt-hour", "kilowatt hours"}:
+        return None, None
+
+    now = dt_util.now()
+    today_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    yesterday_start = today_start - timedelta(days=1)
+    query = partial(
+        get_significant_states,
+        hass,
+        yesterday_start,
+        now,
+        entity_ids=[entity_id],
+        include_start_time_state=True,
+        significant_changes_only=False,
+        minimal_response=False,
+        no_attributes=False,
+        compressed_state_format=False,
+    )
+    recorder = get_instance(hass)
+    states_by_entity = await recorder.async_add_executor_job(query)
+    history = list(states_by_entity.get(entity_id, []))
+    history.sort(key=lambda item: item.last_updated)
+
+    def value_at(moment: datetime) -> float | None:
+        selected = None
+        for item in history:
+            if item.last_updated <= moment:
+                selected = _number(item.state)
+            else:
+                break
+        return selected
+
+    current_value = _number(state.state)
+    yesterday_end = value_at(today_start - timedelta(seconds=1))
+    yesterday_start_value = value_at(yesterday_start)
+    today_start_value = value_at(today_start)
+
+    state_class = str(attrs.get("state_class", "")).lower()
+    if state_class == "total_increasing" or state_class == "total":
+        today = (
+            max(0.0, current_value - today_start_value)
+            if current_value is not None and today_start_value is not None
+            else None
+        )
+        yesterday = (
+            max(0.0, yesterday_end - yesterday_start_value)
+            if yesterday_end is not None and yesterday_start_value is not None
+            else None
+        )
+    else:
+        # Daily-resetting energy sensors report the daily total directly.
+        today = current_value
+        yesterday = yesterday_end
+
+    return today, yesterday
 
 
 def _climate_payload(hass: HomeAssistant, room: dict[str, Any]) -> dict[str, Any]:
@@ -198,11 +271,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 elif unit not in {"w", "watt", "watts", "kw", "kilowatt", "kilowatts"}:
                     power_w = None
 
+        energy_today_kwh, energy_yesterday_kwh = await _daily_energy_totals(
+            hass, settings.get("energy_entity")
+        )
+
         return {
             "room_count": room_count,
             "rooms": rooms,
             "outside_temperature": outside_temperature,
             "power_w": power_w,
+            "energy_today_kwh": energy_today_kwh,
+            "energy_yesterday_kwh": energy_yesterday_kwh,
             "master_sync_status": sync_status,
         }
 
