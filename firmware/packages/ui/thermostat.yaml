@@ -1242,13 +1242,13 @@ lvgl:
                               align: CENTER
                               image_recolor: 0xE2E2E9
                               image_recolor_opa: COVER
-                    # 240-degree fixed scale: green 0-3 kW, amber 3-4 kW, red 4-5 kW.
+                    # Compact 240-degree dial, leaving clear space above the live reading.
                     - arc:
                         id: power_band_green
                         align: CENTER
                         y: -44
-                        width: 330
-                        height: 330
+                        width: 300
+                        height: 300
                         min_value: 0
                         max_value: 1
                         value: 1
@@ -1256,11 +1256,11 @@ lvgl:
                         end_angle: 294
                         mode: NORMAL
                         adjustable: false
-                        arc_width: 30
+                        arc_width: 28
                         arc_color: 0x55B879
                         arc_rounded: true
                         indicator:
-                          arc_width: 30
+                          arc_width: 28
                           arc_color: 0x55B879
                           arc_rounded: true
                         knob:
@@ -1270,8 +1270,8 @@ lvgl:
                         id: power_band_yellow
                         align: CENTER
                         y: -44
-                        width: 330
-                        height: 330
+                        width: 300
+                        height: 300
                         min_value: 0
                         max_value: 1
                         value: 1
@@ -1279,11 +1279,11 @@ lvgl:
                         end_angle: 342
                         mode: NORMAL
                         adjustable: false
-                        arc_width: 30
+                        arc_width: 28
                         arc_color: 0xF2C14E
                         arc_rounded: true
                         indicator:
-                          arc_width: 30
+                          arc_width: 28
                           arc_color: 0xF2C14E
                           arc_rounded: true
                         knob:
@@ -1293,8 +1293,8 @@ lvgl:
                         id: power_band_red
                         align: CENTER
                         y: -44
-                        width: 330
-                        height: 330
+                        width: 300
+                        height: 300
                         min_value: 0
                         max_value: 1
                         value: 1
@@ -1302,65 +1302,89 @@ lvgl:
                         end_angle: 30
                         mode: NORMAL
                         adjustable: false
-                        arc_width: 30
+                        arc_width: 28
                         arc_color: 0xE05252
                         arc_rounded: true
                         indicator:
-                          arc_width: 30
+                          arc_width: 28
                           arc_color: 0xE05252
                           arc_rounded: true
                         knob:
                           bg_opa: TRANSP
                           border_width: 0
+                    # Straight radial separators between the three coloured ranges.
+                    - line:
+                        id: power_separator_3
+                        points:
+                          - {x: 236, y: 192}
+                          - {x: 296, y: 55}
+                        line_width: 3
+                        line_color: 0x111318
+                    - line:
+                        id: power_separator_4
+                        points:
+                          - {x: 236, y: 192}
+                          - {x: 383, y: 152}
+                        line_width: 3
+                        line_color: 0x111318
+                    # Needle: thicker shaft, contrasting counterweight and broad pivot.
+                    - line:
+                        id: power_needle_tail
+                        points:
+                          - {x: 236, y: 192}
+                          - {x: 236, y: 215}
+                        line_width: 7
+                        line_color: 0xAEB5C4
+                        line_rounded: true
                     - line:
                         id: power_needle
                         points:
-                          - {x: 236, y: 188}
-                          - {x: 236, y: 52}
-                        line_width: 5
-                        line_color: 0xE8EAF0
+                          - {x: 236, y: 192}
+                          - {x: 236, y: 72}
+                        line_width: 8
+                        line_color: 0xF4F6FA
                         line_rounded: true
                     - obj:
                         id: power_needle_hub
                         align: CENTER
                         y: -44
-                        width: 22
-                        height: 22
-                        radius: 11
-                        bg_color: 0xE8EAF0
-                        border_width: 3
-                        border_color: 0x343844
+                        width: 28
+                        height: 28
+                        radius: 14
+                        bg_color: 0xF4F6FA
+                        border_width: 4
+                        border_color: 0x586171
                         shadow_width: 0
-                    # Threshold markers sit just outside the coloured scale.
+                    # Threshold values are placed outside the dial, clear of the bands.
                     - label:
                         id: lbl_power_threshold_0
                         align: CENTER
-                        x: -174
-                        y: 44
+                        x: -164
+                        y: 112
                         text: "0"
                         text_font: font_small
                         text_color: 0xA8ABB6
                     - label:
                         id: lbl_power_threshold_3
                         align: CENTER
-                        x: -8
-                        y: -207
+                        x: 74
+                        y: -194
                         text: "3"
                         text_font: font_small
                         text_color: 0x55B879
                     - label:
                         id: lbl_power_threshold_4
                         align: CENTER
-                        x: 122
-                        y: -162
+                        x: 174
+                        y: -92
                         text: "4"
                         text_font: font_small
                         text_color: 0xF2C14E
                     - label:
                         id: lbl_power_threshold_5
                         align: CENTER
-                        x: 174
-                        y: 44
+                        x: 164
+                        y: 112
                         text: "5"
                         text_font: font_small
                         text_color: 0xE05252
@@ -1382,60 +1406,26 @@ lvgl:
                         text: "Waiting for power data"
                         text_font: font_small
                         text_color: 0xA8ABB6
-                    - obj:
-                        id: power_energy_today_card
+                    - label:
+                        id: lbl_power_today
                         align: CENTER
                         x: -94
-                        y: 205
+                        y: 220
                         width: 184
-                        height: 66
-                        radius: 14
-                        bg_color: 0x20232B
-                        border_width: 1
-                        border_color: 0x343844
-                        pad_all: 0
-                        widgets:
-                          - label:
-                              id: lbl_power_today_caption
-                              align: TOP_MID
-                              y: 8
-                              text: "TODAY"
-                              text_font: font_small
-                              text_color: 0x9296A3
-                          - label:
-                              id: lbl_power_today
-                              align: CENTER
-                              y: 10
-                              text: "-- kWh"
-                              text_font: font_medium
-                              text_color: 0xE8EAF0
-                    - obj:
-                        id: power_energy_yesterday_card
+                        text_align: CENTER
+                        text: "Today  -- kWh"
+                        text_font: font_medium
+                        text_color: 0xE8EAF0
+                    - label:
+                        id: lbl_power_yesterday
                         align: CENTER
                         x: 94
-                        y: 205
+                        y: 220
                         width: 184
-                        height: 66
-                        radius: 14
-                        bg_color: 0x20232B
-                        border_width: 1
-                        border_color: 0x343844
-                        pad_all: 0
-                        widgets:
-                          - label:
-                              id: lbl_power_yesterday_caption
-                              align: TOP_MID
-                              y: 8
-                              text: "YESTERDAY"
-                              text_font: font_small
-                              text_color: 0x9296A3
-                          - label:
-                              id: lbl_power_yesterday
-                              align: CENTER
-                              y: 10
-                              text: "-- kWh"
-                              text_font: font_medium
-                              text_color: 0xE8EAF0
+                        text_align: CENTER
+                        text: "Yesterday  -- kWh"
+                        text_font: font_medium
+                        text_color: 0xE8EAF0
 
               - obj:
                   id: history_popup
