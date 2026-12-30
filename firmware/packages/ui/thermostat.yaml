@@ -1242,26 +1242,26 @@ lvgl:
                               align: CENTER
                               image_recolor: 0xE2E2E9
                               image_recolor_opa: COVER
-                    # Upper semicircle: fixed green (0-3 kW), yellow (3-4 kW), red (4-5 kW).
+                    # 240-degree fixed scale: green 0-3 kW, amber 3-4 kW, red 4-5 kW.
                     - arc:
                         id: power_band_green
                         align: CENTER
-                        y: -34
-                        width: 310
-                        height: 310
+                        y: -44
+                        width: 330
+                        height: 330
                         min_value: 0
                         max_value: 1
                         value: 1
-                        start_angle: 180
-                        end_angle: 288
+                        start_angle: 150
+                        end_angle: 294
                         mode: NORMAL
                         adjustable: false
-                        arc_width: 26
-                        arc_color: 0x66BB6A
+                        arc_width: 30
+                        arc_color: 0x55B879
                         arc_rounded: true
                         indicator:
-                          arc_width: 26
-                          arc_color: 0x66BB6A
+                          arc_width: 30
+                          arc_color: 0x55B879
                           arc_rounded: true
                         knob:
                           bg_opa: TRANSP
@@ -1269,21 +1269,21 @@ lvgl:
                     - arc:
                         id: power_band_yellow
                         align: CENTER
-                        y: -34
-                        width: 310
-                        height: 310
+                        y: -44
+                        width: 330
+                        height: 330
                         min_value: 0
                         max_value: 1
                         value: 1
-                        start_angle: 288
-                        end_angle: 324
+                        start_angle: 294
+                        end_angle: 342
                         mode: NORMAL
                         adjustable: false
-                        arc_width: 26
+                        arc_width: 30
                         arc_color: 0xF2C14E
                         arc_rounded: true
                         indicator:
-                          arc_width: 26
+                          arc_width: 30
                           arc_color: 0xF2C14E
                           arc_rounded: true
                         knob:
@@ -1292,104 +1292,150 @@ lvgl:
                     - arc:
                         id: power_band_red
                         align: CENTER
-                        y: -34
-                        width: 310
-                        height: 310
+                        y: -44
+                        width: 330
+                        height: 330
                         min_value: 0
                         max_value: 1
                         value: 1
-                        start_angle: 324
-                        end_angle: 0
+                        start_angle: 342
+                        end_angle: 30
                         mode: NORMAL
                         adjustable: false
-                        arc_width: 26
+                        arc_width: 30
                         arc_color: 0xE05252
                         arc_rounded: true
                         indicator:
-                          arc_width: 26
+                          arc_width: 30
                           arc_color: 0xE05252
                           arc_rounded: true
                         knob:
                           bg_opa: TRANSP
                           border_width: 0
+                    - line:
+                        id: power_needle
+                        points:
+                          - {x: 236, y: 188}
+                          - {x: 236, y: 52}
+                        line_width: 5
+                        line_color: 0xE8EAF0
+                        line_rounded: true
+                    - obj:
+                        id: power_needle_hub
+                        align: CENTER
+                        y: -44
+                        width: 22
+                        height: 22
+                        radius: 11
+                        bg_color: 0xE8EAF0
+                        border_width: 3
+                        border_color: 0x343844
+                        shadow_width: 0
+                    # Threshold markers sit just outside the coloured scale.
                     - label:
                         id: lbl_power_threshold_0
                         align: CENTER
-                        x: -164
-                        y: -18
-                        width: 48
-                        text_align: CENTER
+                        x: -174
+                        y: 44
                         text: "0"
                         text_font: font_small
-                        text_color: 0x8E9099
+                        text_color: 0xA8ABB6
                     - label:
                         id: lbl_power_threshold_3
                         align: CENTER
-                        x: 70
-                        y: -153
-                        width: 56
-                        text_align: CENTER
-                        text: "3 kW"
+                        x: -8
+                        y: -207
+                        text: "3"
                         text_font: font_small
-                        text_color: 0x66BB6A
+                        text_color: 0x55B879
                     - label:
                         id: lbl_power_threshold_4
                         align: CENTER
-                        x: 139
-                        y: -78
-                        width: 56
-                        text_align: CENTER
-                        text: "4 kW"
+                        x: 122
+                        y: -162
+                        text: "4"
                         text_font: font_small
                         text_color: 0xF2C14E
                     - label:
                         id: lbl_power_threshold_5
                         align: CENTER
-                        x: 164
-                        y: -18
-                        width: 56
-                        text_align: CENTER
-                        text: "5 kW"
+                        x: 174
+                        y: 44
+                        text: "5"
                         text_font: font_small
                         text_color: 0xE05252
                     - label:
                         id: lbl_power_gauge_value
                         align: CENTER
-                        y: 164
-                        width: 280
+                        y: 102
+                        width: 300
                         text_align: CENTER
-                        text: "-- kW"
+                        text: "--.-- kW"
                         text_font: font_power_value
-                        text_color: 0xE2E2E9
+                        text_color: 0xF1F2F6
                     - label:
                         id: lbl_power_gauge_status
                         align: CENTER
-                        y: 207
+                        y: 151
                         width: 320
                         text_align: CENTER
                         text: "Waiting for power data"
-                        text_font: font_medium
-                        text_color: 0xC4C6D0
-                    - label:
-                        id: lbl_power_today
-                        align: CENTER
-                        x: -90
-                        y: 245
-                        width: 170
-                        text_align: CENTER
-                        text: "Today  -- kWh"
                         text_font: font_small
-                        text_color: 0xC4C6D0
-                    - label:
-                        id: lbl_power_yesterday
+                        text_color: 0xA8ABB6
+                    - obj:
+                        id: power_energy_today_card
                         align: CENTER
-                        x: 90
-                        y: 245
-                        width: 170
-                        text_align: CENTER
-                        text: "Yesterday  -- kWh"
-                        text_font: font_small
-                        text_color: 0x8E9099
+                        x: -94
+                        y: 205
+                        width: 184
+                        height: 66
+                        radius: 14
+                        bg_color: 0x20232B
+                        border_width: 1
+                        border_color: 0x343844
+                        pad_all: 0
+                        widgets:
+                          - label:
+                              id: lbl_power_today_caption
+                              align: TOP_MID
+                              y: 8
+                              text: "TODAY"
+                              text_font: font_small
+                              text_color: 0x9296A3
+                          - label:
+                              id: lbl_power_today
+                              align: CENTER
+                              y: 10
+                              text: "-- kWh"
+                              text_font: font_medium
+                              text_color: 0xE8EAF0
+                    - obj:
+                        id: power_energy_yesterday_card
+                        align: CENTER
+                        x: 94
+                        y: 205
+                        width: 184
+                        height: 66
+                        radius: 14
+                        bg_color: 0x20232B
+                        border_width: 1
+                        border_color: 0x343844
+                        pad_all: 0
+                        widgets:
+                          - label:
+                              id: lbl_power_yesterday_caption
+                              align: TOP_MID
+                              y: 8
+                              text: "YESTERDAY"
+                              text_font: font_small
+                              text_color: 0x9296A3
+                          - label:
+                              id: lbl_power_yesterday
+                              align: CENTER
+                              y: 10
+                              text: "-- kWh"
+                              text_font: font_medium
+                              text_color: 0xE8EAF0
 
               - obj:
                   id: history_popup
