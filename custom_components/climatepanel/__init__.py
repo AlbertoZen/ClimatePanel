@@ -95,6 +95,7 @@ def _climate_payload(hass: HomeAssistant, room: dict[str, Any]) -> dict[str, Any
 
     return {
         "entity_id": entity_id,
+        "entity_available": climate_state is not None and climate_state.state not in {"unknown", "unavailable"},
         "name": attributes.get("friendly_name") or entity_id.split(".", 1)[-1],
         "icon": str(room.get("icon") or "home"),
         "current_temperature": _number(attributes.get("current_temperature")),
@@ -154,10 +155,53 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                         or hass.config.units.temperature_unit,
                     )
 
+        master = rooms[0]
+        sync_status = "in_sync"
+        for room in rooms[1:]:
+            if not room["entity_available"] or not master["entity_available"]:
+                if sync_status != "out_of_sync":
+                    sync_status = "unknown"
+                continue
+            if room["hvac_mode"] != master["hvac_mode"]:
+                sync_status = "out_of_sync"
+                break
+            room_low, room_high = room["target_temp_low"], room["target_temp_high"]
+            master_low, master_high = master["target_temp_low"], master["target_temp_high"]
+            if any(value is not None for value in (room_low, room_high, master_low, master_high)):
+                values_match = (
+                    room_low is not None and master_low is not None
+                    and room_high is not None and master_high is not None
+                    and abs(room_low - master_low) <= 0.1
+                    and abs(room_high - master_high) <= 0.1
+                )
+            else:
+                room_target, master_target = room["target_temperature"], master["target_temperature"]
+                values_match = (
+                    room_target is not None and master_target is not None
+                    and abs(room_target - master_target) <= 0.1
+                )
+            if not values_match:
+                sync_status = "out_of_sync"
+                break
+
+        power_w = None
+        power_entity = settings.get("power_entity")
+        if power_entity:
+            power_state = hass.states.get(str(power_entity))
+            if power_state is not None:
+                power_w = _number(power_state.state)
+                unit = str(_state_attributes(power_state).get("unit_of_measurement", "")).lower()
+                if power_w is not None and unit in {"kw", "kilowatt", "kilowatts"}:
+                    power_w *= 1000.0
+                elif unit not in {"w", "watt", "watts", "kw", "kilowatt", "kilowatts"}:
+                    power_w = None
+
         return {
             "room_count": room_count,
             "rooms": rooms,
             "outside_temperature": outside_temperature,
+            "power_w": power_w,
+            "master_sync_status": sync_status,
         }
 
     async def async_get_climate_history(call: ServiceCall) -> dict[str, Any]:
