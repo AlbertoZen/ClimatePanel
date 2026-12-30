@@ -760,7 +760,7 @@ lvgl:
             x: -16
             y: 12
             width: 179
-            height: 58
+            height: 34
             radius: 17
             bg_color: 0x282A34
             border_width: 0
@@ -780,8 +780,9 @@ lvgl:
             widgets:
               - label:
                   id: lbl_clock
-                  align: LEFT_MID
-                  x: 1
+                  align: TOP_LEFT
+                  x: 7
+                  y: 3
                   width: 58
                   text: "-- ---"
                   text_font: font_small
@@ -789,8 +790,9 @@ lvgl:
               # A real LVGL circle avoids unsupported middle-dot glyphs in the font.
               - obj:
                   id: clock_date_separator
-                  align: LEFT_MID
+                  align: TOP_LEFT
                   x: 65
+                  y: 17
                   width: 4
                   height: 4
                   radius: 2
@@ -800,17 +802,19 @@ lvgl:
                   pad_all: 0
               - label:
                   id: lbl_clock_time
-                  align: LEFT_MID
+                  align: TOP_LEFT
                   # Keep the time in place; move the date and separator closer to it.
                   x: 81
+                  y: 3
                   width: 55
                   text: "--:--"
                   text_font: font_small
                   text_color: 0xC4C6D0
               - label:
                   id: lbl_house_power_pill
-                  align: BOTTOM_MID
-                  y: -3
+                  align: TOP_LEFT
+                  x: 50
+                  y: 54
                   text: ""
                   text_font: font_small
                   text_color: 0xC4C6D0
@@ -818,7 +822,8 @@ lvgl:
               - image:
                   id: img_wifi_strength_1
                   src: wifi_icon_1
-                  align: RIGHT_MID
+                  align: TOP_RIGHT
+                  y: 3
                   # Keep the Wi-Fi glyph at its preferred 1 px right inset.
                   x: -1
                   hidden: true
@@ -827,7 +832,8 @@ lvgl:
               - image:
                   id: img_wifi_strength_2
                   src: wifi_icon_2
-                  align: RIGHT_MID
+                  align: TOP_RIGHT
+                  y: 3
                   x: -1
                   hidden: true
                   image_recolor: 0xC4C6D0
@@ -854,7 +860,7 @@ lvgl:
             id: btn_climate_history
             align: TOP_RIGHT
             x: -16
-            y: 80
+            y: 56
             width: 58
             height: 58
             radius: 29
@@ -890,7 +896,7 @@ lvgl:
             id: btn_power_gauge
             align: TOP_RIGHT
             x: -16
-            y: 144
+            y: 120
             width: 58
             height: 58
             radius: 29
@@ -1257,7 +1263,10 @@ lvgl:
                         max_value: 5000
                         value: 0
                         start_angle: 135
-                        end_angle: 45
+                        end_angle: 405
+                        rotation: 0
+                        mode: NORMAL
+                        adjustable: false
                         arc_width: 30
                         arc_color: 0x343741
                         arc_rounded: true
@@ -1275,13 +1284,6 @@ lvgl:
                         text: "-- kW"
                         text_font: font_target
                         text_color: 0xE2E2E9
-                    - label:
-                        id: lbl_power_gauge_scale
-                        align: CENTER
-                        y: 62
-                        text: "0                         5 kW"
-                        text_font: font_small
-                        text_color: 0x8E9099
                     - label:
                         id: lbl_power_gauge_status
                         align: CENTER
