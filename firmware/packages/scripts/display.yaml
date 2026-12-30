@@ -164,6 +164,16 @@ script:
             if (have_humidity) return str_sprintf("%.0f%%", master_humidity);
             return std::string("");
       - lvgl.label.update:
+          id: lbl_clock_screen_power
+          text: !lambda |-
+            const float power = id(house_power_w);
+            if (isnan(power)) return std::string("");
+            if (power >= 1000.0f) return str_sprintf("House  %.2f kW", power / 1000.0f);
+            return str_sprintf("House  %.0f W", power);
+      - lambda: |-
+          if (isnan(id(house_power_w))) lv_obj_add_flag(id(clock_power_pill), LV_OBJ_FLAG_HIDDEN);
+          else lv_obj_clear_flag(id(clock_power_pill), LV_OBJ_FLAG_HIDDEN);
+      - lvgl.label.update:
           id: lbl_clock_screen_outside
           text: !lambda |-
             if (isnan(id(outside_temperature_dynamic))) return std::string("");
@@ -223,3 +233,21 @@ script:
             if (!have_temp && !have_humidity) return std::string("--.-°C");
             return str_sprintf("%s  •  %s", t_buf, h_buf);
       - script.execute: update_clock_environment
+
+  - id: update_house_power_labels
+    mode: restart
+    then:
+      - lvgl.label.update:
+          id: lbl_house_power
+          text: !lambda |-
+            const float power = id(house_power_w);
+            if (isnan(power)) return std::string("");
+            if (power >= 1000.0f) return str_sprintf("%.2f kW", power / 1000.0f);
+            return str_sprintf("%.0f W", power);
+      - lvgl.label.update:
+          id: lbl_clock_screen_power
+          text: !lambda |-
+            const float power = id(house_power_w);
+            if (isnan(power)) return std::string("");
+            if (power >= 1000.0f) return str_sprintf("House  %.2f kW", power / 1000.0f);
+            return str_sprintf("House  %.0f W", power);
