@@ -1352,16 +1352,16 @@ lvgl:
                     - label:
                         id: lbl_power_threshold_3
                         align: CENTER
-                        x: 62
-                        y: -173
+                        x: 53
+                        y: -145
                         text: "3"
                         text_font: font_small
                         text_color: 0x55B879
                     - label:
                         id: lbl_power_threshold_4
                         align: CENTER
-                        x: 145
-                        y: -82
+                        x: 128
+                        y: -66
                         text: "4"
                         text_font: font_small
                         text_color: 0xF2C14E
@@ -1391,6 +1391,7 @@ lvgl:
                         text: "Waiting for power data"
                         text_font: font_small
                         text_color: 0xA8ABB6
+                        hidden: true
                     - label:
                         id: lbl_power_yesterday_caption
                         align: CENTER
