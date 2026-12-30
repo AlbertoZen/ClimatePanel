@@ -1316,16 +1316,16 @@ lvgl:
                     - line:
                         id: power_separator_3
                         points:
-                          - {x: 290, y: 71}
-                          - {x: 304, y: 40}
+                          - {x: 291, y: 80}
+                          - {x: 297, y: 55}
                         line_width: 5
                         line_color: 0x111318
                         line_rounded: false
                     - line:
                         id: power_separator_4
                         points:
-                          - {x: 367, y: 137}
-                          - {x: 395, y: 147}
+                          - {x: 352, y: 154}
+                          - {x: 379, y: 146}
                         line_width: 5
                         line_color: 0x111318
                         line_rounded: false
@@ -1361,8 +1361,8 @@ lvgl:
                     - label:
                         id: lbl_power_threshold_0
                         align: CENTER
-                        x: -145
-                        y: 105
+                        x: -118
+                        y: 24
                         text: "0"
                         text_font: font_small
                         text_color: 0xA8ABB6
@@ -1377,16 +1377,16 @@ lvgl:
                     - label:
                         id: lbl_power_threshold_4
                         align: CENTER
-                        x: 150
-                        y: -88
+                        x: 130
+                        y: -89
                         text: "4"
                         text_font: font_small
                         text_color: 0xF2C14E
                     - label:
                         id: lbl_power_threshold_5
                         align: CENTER
-                        x: 145
-                        y: 105
+                        x: 118
+                        y: 24
                         text: "5"
                         text_font: font_small
                         text_color: 0xE05252
