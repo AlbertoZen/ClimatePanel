@@ -1370,6 +1370,25 @@ lvgl:
                         text: "Waiting for power data"
                         text_font: font_medium
                         text_color: 0xC4C6D0
+                    - label:
+                        id: lbl_power_today
+                        align: CENTER
+                        y: 245
+                        width: 190
+                        text_align: CENTER
+                        text: "Today  -- kWh"
+                        text_font: font_small
+                        text_color: 0xC4C6D0
+                    - label:
+                        id: lbl_power_yesterday
+                        align: CENTER
+                        x: 112
+                        y: 245
+                        width: 150
+                        text_align: CENTER
+                        text: "Yesterday  -- kWh"
+                        text_font: font_small
+                        text_color: 0x8E9099
 
               - obj:
                   id: history_popup
