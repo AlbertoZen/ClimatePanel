@@ -56,6 +56,25 @@ lvgl:
                         text_font: font_medium
                         text_color: 0xE2E2E9
               - obj:
+                  id: clock_power_pill
+                  align: TOP_MID
+                  y: 405
+                  width: 440
+                  height: 28
+                  bg_opa: TRANSP
+                  border_width: 0
+                  pad_all: 0
+                  hidden: true
+                  widgets:
+                    - label:
+                        id: lbl_clock_screen_power
+                        align: CENTER
+                        width: 432
+                        text_align: CENTER
+                        text: ""
+                        text_font: font_medium
+                        text_color: 0xC4C6D0
+              - obj:
                   id: clock_outside_pill
                   align: TOP_MID
                   y: 375
