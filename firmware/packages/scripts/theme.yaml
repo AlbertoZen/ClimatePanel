@@ -46,7 +46,7 @@ script:
           no_border(id(btn_climate_prev));
           no_border(id(btn_climate_next));
           no_border(id(btn_climate_history));
-          no_border(id(btn_power_gauge));
+          no_border(id(btn_house_power_pill));
           no_border(id(btn_power_close));
           no_border(id(chip_hvac_state));
           no_border(id(dual_selector_row));
@@ -73,7 +73,7 @@ script:
           lv_obj_set_style_bg_color(id(btn_climate_prev), surface, LV_PART_MAIN);
           lv_obj_set_style_bg_color(id(btn_climate_next), surface, LV_PART_MAIN);
           lv_obj_set_style_bg_color(id(btn_climate_history), surface, LV_PART_MAIN);
-          lv_obj_set_style_bg_color(id(btn_power_gauge), surface, LV_PART_MAIN);
+          lv_obj_set_style_bg_color(id(btn_house_power_pill), surface, LV_PART_MAIN);
           lv_obj_set_style_bg_color(id(btn_power_close), surface, LV_PART_MAIN);
           lv_obj_set_style_bg_color(id(power_popup), bg, LV_PART_MAIN);
           lv_obj_set_style_bg_color(id(mode_bar_container), surface, LV_PART_MAIN);
