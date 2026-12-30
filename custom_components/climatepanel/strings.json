@@ -12,7 +12,7 @@
       },
       "rooms": {
         "title": "ClimatePanel rooms",
-        "description": "Select a climate entity, optional humidity sensor and icon for each enabled room.",
+        "description": "Select a climate entity, optional humidity sensor and icon for each enabled room. You can customise each room's display title; leave it blank to use the climate entity name.",
         "data": {
           "climate_1": "Room 1 climate (Master)",
           "humidity_1": "Room 1 humidity sensor",
@@ -25,7 +25,11 @@
           "icon_3": "Room 3 icon",
           "climate_4": "Room 4 climate",
           "humidity_4": "Room 4 humidity sensor",
-          "icon_4": "Room 4 icon"
+          "icon_4": "Room 4 icon",
+          "page_title_1": "Room 1 display title (optional)",
+          "page_title_2": "Room 2 display title (optional)",
+          "page_title_3": "Room 3 display title (optional)",
+          "page_title_4": "Room 4 display title (optional)"
         }
       }
     },
@@ -52,7 +56,7 @@
       },
       "rooms": {
         "title": "Configure active rooms",
-        "description": "Only the selected number of rooms is shown. Changes are sent to the display automatically; no firmware edit or ESPHome recompile is required.",
+        "description": "Only the selected number of rooms is shown. Changes are sent to the display automatically; no firmware edit or ESPHome recompile is required. You can customise each room's display title; leave it blank to use the climate entity name.",
         "data": {
           "climate_1": "Room 1 climate (Master)",
           "humidity_1": "Room 1 humidity sensor",
@@ -65,7 +69,11 @@
           "icon_3": "Room 3 icon",
           "climate_4": "Room 4 climate",
           "humidity_4": "Room 4 humidity sensor",
-          "icon_4": "Room 4 icon"
+          "icon_4": "Room 4 icon",
+          "page_title_1": "Room 1 display title (optional)",
+          "page_title_2": "Room 2 display title (optional)",
+          "page_title_3": "Room 3 display title (optional)",
+          "page_title_4": "Room 4 display title (optional)"
         }
       }
     },
