@@ -1316,15 +1316,15 @@ lvgl:
                     - line:
                         id: power_separator_3
                         points:
-                          - {x: 236, y: 192}
-                          - {x: 296, y: 55}
+                          - {x: 290, y: 71}
+                          - {x: 304, y: 40}
                         line_width: 3
                         line_color: 0x111318
                     - line:
                         id: power_separator_4
                         points:
-                          - {x: 236, y: 192}
-                          - {x: 383, y: 152}
+                          - {x: 362, y: 151}
+                          - {x: 394, y: 141}
                         line_width: 3
                         line_color: 0x111318
                     # Needle: thicker shaft, contrasting counterweight and broad pivot.
