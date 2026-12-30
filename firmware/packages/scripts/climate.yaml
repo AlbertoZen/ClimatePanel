@@ -41,7 +41,8 @@ script:
 
                 const JsonObjectConst room = rooms[id(active_climate_index)].as<JsonObjectConst>();
                 id(active_climate_entity) = room["entity_id"].as<std::string>();
-                id(active_climate_name) = room["name"].as<std::string>();
+                id(active_climate_name) = (id(active_climate_index) == 0 || room["page_title"].isNull() || room["page_title"].as<std::string>().empty())
+                    ? room["name"].as<std::string>() : room["page_title"].as<std::string>();
                 id(active_room_icon) = room["icon"].as<std::string>();
                 if (id(active_room_icon).empty()) id(active_room_icon) = "home";
                 if (id(active_climate_name).empty()) {
