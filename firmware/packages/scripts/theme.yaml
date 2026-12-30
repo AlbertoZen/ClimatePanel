@@ -86,6 +86,9 @@ script:
           lv_obj_set_style_arc_color(id(power_band_red), power_red, LV_PART_MAIN);
           lv_obj_set_style_arc_color(id(power_band_red), power_red, LV_PART_INDICATOR);
           lv_obj_set_style_text_color(id(lbl_power_threshold_0), secondary, LV_PART_MAIN);
+          lv_obj_set_style_text_color(id(lbl_power_threshold_1), secondary, LV_PART_MAIN);
+          lv_obj_set_style_text_color(id(lbl_power_threshold_2), secondary, LV_PART_MAIN);
+          lv_obj_set_style_text_color(id(lbl_power_threshold_4_5), power_red, LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lbl_power_threshold_3), power_green, LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lbl_power_threshold_4), power_yellow, LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lbl_power_threshold_5), power_red, LV_PART_MAIN);
